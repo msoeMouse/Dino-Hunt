@@ -16,6 +16,11 @@ private:
      * @brief display the rules of the game
      */
     void displayRules();
+
+    /**
+     * @brief displays a prompt for controls, waits for user input
+     */
+    void controlPrompt();
 };
 
 #endif

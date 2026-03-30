@@ -14,6 +14,7 @@ void DinoHunt::start() {
     std::cout << "------------------------------------------------------" << std::endl;
 
     displayRules();
+    controlPrompt();
 }
 
 void DinoHunt::displayRules() {
@@ -39,6 +40,10 @@ void DinoHunt::displayRules() {
 
     std::cout << "7. You can move in any 4 directions" << std::endl;
     std::cout << "----------------------------------------------------------------------" << std::endl;
+}
+
+void DinoHunt::controlPrompt() {
+    std::cout << "Action: N)orth, S)outh, E)ast, W)est, D)art Gun, H)elp, Q)uit" << std::endl;
 }
 
 int main() {
