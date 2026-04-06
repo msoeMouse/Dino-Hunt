@@ -5,17 +5,21 @@
 
 #ifndef DINO_HUNT_WEAPON_H
 #define DINO_HUNT_WEAPON_H
+#include "room.h"
+
 // inherit RoomObject
-class Weapon {
+class Weapon: public RoomObject {
 
 };
 
 class DartGun: public Weapon {
-
+public:
+    void playerInteraction(Room* playersRoom);
 };
 
 class FlareGun: public Weapon {
-
+public:
+    void playerInteraction(Room* playersRoom);
 };
 
 #endif //DINO_HUNT_WEAPON_H
