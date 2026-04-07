@@ -23,8 +23,13 @@ protected:
 public:
     RoomObject();
     RoomObject(Room* currentRoom);
-    void giveHint(Room* roomReference);
-    void playerInteraction(Room* playersRoom);
+
+    /**
+     * @brief displays hint text to let the player know an object is nearby
+     * @param roomReference checks against rooms the player is nearby to give the hint
+     */
+    virtual void giveHint(Room* roomReference);
+    virtual void playerInteraction(Room* playersRoom);
     void remove();
 };
 
