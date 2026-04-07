@@ -28,7 +28,7 @@ public:
      * @param playersRoom checks if the current room is the same
      * as the room the player is currently in
      */
-    void playerInteraction(Room* playersRoom);
+    void playerInteraction(Room* playersRoom) override;
 };
 
 /**
@@ -42,7 +42,15 @@ public:
      * @param playersRoom checks if the current room is the same
      * as the room the player is currently in
      */
-    void playerInteraction(Room* playersRoom);
+    void playerInteraction(Room* playersRoom) override;
+};
+
+/**
+ * @brief teleports the player when walked on, can be defeated
+ */
+class Pterodactyl: public Hazard {
+public:
+    void playerInteraction(Room* playersRoom) override;
 };
 
 #endif //DINO_HUNT_HAZARDS_H
