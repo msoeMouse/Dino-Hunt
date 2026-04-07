@@ -18,9 +18,11 @@ public:
 };
 
 class RoomObject {
+protected:
     Room* currentRoom;
 public:
     RoomObject();
+    RoomObject(Room* currentRoom);
     void giveHint(Room* roomReference);
     void playerInteraction(Room* playersRoom);
     void remove();
