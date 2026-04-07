@@ -13,7 +13,13 @@
  * weapons more often
  */
 class Weapon: public RoomObject {
-
+protected:
+    //Player* player;
+public:
+    /**
+     * @brief creates a weapon with a player to give ammo to
+     */
+    //Weapon(Player* player);
 };
 
 /**
