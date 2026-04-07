@@ -29,6 +29,7 @@ public:
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom) override;
+    void giveHint(Room* roomReference) override;
 };
 
 /**
@@ -43,6 +44,7 @@ public:
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom) override;
+    void giveHint(Room* roomReference) override;
 };
 
 /**
@@ -51,6 +53,7 @@ public:
 class Pterodactyl: public Hazard {
 public:
     void playerInteraction(Room* playersRoom) override;
+    void giveHint(Room* roomReference) override;
 };
 
 #endif //DINO_HUNT_HAZARDS_H

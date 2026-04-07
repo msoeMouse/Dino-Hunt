@@ -13,8 +13,27 @@ void Pit::playerInteraction(Room* playersRoom) {
     }
 }
 
+void Pit::giveHint(Room* roomReference) {
+    std::cout << "You hear crumbling stones nearby..." << std::endl;
+}
+
 void DenseForest::playerInteraction(Room* playersRoom) {
     if (currentRoom == playersRoom) {
         std::cout << "You walked into a dense forest";
     }
+}
+
+void DenseForest::giveHint(Room* roomReference) {
+    std::cout << "A nearby forest conceals its contents" << std::endl;
+}
+
+void Pterodactyl::playerInteraction(Room* playersRoom) {
+    if (currentRoom == playersRoom) {
+        std::cout << "A pterodactyl picked you up and dropped you somewhere eles!";
+        //teleport the player
+    }
+}
+
+void Pterodactyl::giveHint(Room* roomReference) {
+    std::cout << "You hear leathery wings flap" << std::endl;
 }
