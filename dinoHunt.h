@@ -5,12 +5,32 @@
 #ifndef DINO_HUNT_H
 #define DINO_HUNT_H
 
+#include "room.h"
+
 class DinoHunt {
+    int gridHeight;
+    int gridWidth;
+    int raptorCount;
+    int hazardCount;
+    Room rooms;
+    bool gameOver;
+    //Player player;
+
 public:
+    /**
+     * @brief sets up the game elements
+     * Starts a new game of Dino Hunt. This includes multiple steps for generation:
+     * - Creating the room grid
+     * - Populating the grid with hazards
+     * - Setting up the player and placing them in a random room.
+     */
+    DinoHunt();
+
     /**
      * @brief handles logic for starting the game, displaying intro text
      */
     void start();
+
 private:
     /**
      * @brief display the rules of the game
