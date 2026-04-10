@@ -17,7 +17,7 @@ private:
 public:
     Player(Room* startRoom);
 
-    int getDartAmmo();
+    int getDartAmmo() const;
     void giveDartAmmo(int ammo);
     void giveFlareAmmo(int ammo);
 
