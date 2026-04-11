@@ -11,7 +11,7 @@ class DinoHunt {
     int gridSize;
     int raptorCount;
     int hazardCount;
-    Room rooms[6][6];
+    Room* rooms[6][6];
     bool gameOver;
     //Player player;
 
