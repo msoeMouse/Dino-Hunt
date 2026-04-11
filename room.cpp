@@ -6,6 +6,10 @@
 
 Room::Room() {
     hasForest = false;
+    northRoom = nullptr;
+    eastRoom = nullptr;
+    southRoom = nullptr;
+    westRoom = nullptr;
 }
 
 Room::~Room() {
