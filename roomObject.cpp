@@ -3,7 +3,14 @@
 //
 
 #include "room.h"
+#include "roomObject.h"
 
-RoomObject::RoomObject(Room* currentRoom) {
-    this->currentRoom = currentRoom;
+RoomObject::RoomObject() : currentRoom(nullptr) {}
+
+RoomObject::RoomObject(Room* currentRoom) : currentRoom(currentRoom) {}
+
+void RoomObject::remove() {
+    delete currentRoom;
+    currentRoom = nullptr;
+    delete this;
 }

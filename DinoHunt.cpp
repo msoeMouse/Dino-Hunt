@@ -3,19 +3,12 @@
 //
 
 #include <iostream>
+#include "room.h"
 #include "dinoHunt.h"
 
 // Seperates the DinoHunt logic from the main method
 
-DinoHunt::DinoHunt() {
-    gridHeight = 6;
-    gridWidth = 6;
-    raptorCount = 2;
-    hazardCount = 4;
-    gameOver = false;
-
-    rooms = new Room[gridWidth][gridHeight];
-}
+DinoHunt::DinoHunt() : gridSize(6), raptorCount(2), hazardCount(4), gameOver(false) {}
 
 void DinoHunt::start() {
     std::cout << "Welcome to Dino Hunt! Your goal: Hunt a T-Rex" << std::endl
@@ -54,15 +47,15 @@ void DinoHunt::displayRules() {
 }
 
 void DinoHunt::setAdjacentRooms() {
-    for (int row = 0; row < gridWidth; row++) {
-        for (int col = 0; col < gridHeight; col++) {
+    for (int row = 0; row < gridSize; row++) {
+        for (int col = 0; col < gridSize; col++) {
             if (row > 0) { //check if upwards room can exist
                 rooms[row][col].setNorthRoom(rooms[row-1][col]);
             }
-            if (row < gridWidth - 1) { //check if downwards room exists
+            if (row < gridSize-1) { //check if downwards room exists
                 rooms[row][col].setSouthRoom(rooms[row+1][col]);
             }
-            if (col < gridWidth - 1) { //east room
+            if (col < gridSize-1) { //east room
                 rooms[row][col].setEastRoom(rooms[row][col+1]);
             }
             if (col > 0) { // west/left room

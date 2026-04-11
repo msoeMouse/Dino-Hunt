@@ -8,11 +8,10 @@
 #include "room.h"
 
 class DinoHunt {
-    int gridHeight;
-    int gridWidth;
+    int gridSize;
     int raptorCount;
     int hazardCount;
-    Room rooms;
+    Room rooms[6][6];
     bool gameOver;
     //Player player;
 

@@ -5,6 +5,7 @@
 
 #include <iostream>
 #include "dinoHunt.h"
+#include "room.h"
 
 int main() {
     DinoHunt game;
