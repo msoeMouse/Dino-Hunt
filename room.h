@@ -7,20 +7,30 @@
 
 class Room {
 private:
-    Room* neighboringRooms;
+    Room* northRoom;
+    Room* southRoom;
+    Room* eastRoom;
+    Room* westRoom;
+
     bool hasForest;
 
 public:
     Room();
+    ~Room();
     /**
      * @brief calls a static method to give hint text for everything on this tile
      */
     void hintText();
-    Room* getNeighboringRooms();
+
     /**
      * @brief When a dense forest is created, call this method so the tile can override hint text
      */
     void setDenseForest(bool hasForest);
+
+    void setNorthRoom(Room* northRoom);
+    void setSouthRoom(Room* southRoom);
+    void setEastRoom(Room* eastRoom);
+    void setWestRoom(Room* westRoom);
 };
 
 #endif //DINO_HUNT_ROOM_H

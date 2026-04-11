@@ -5,6 +5,28 @@
 #include "room.h"
 
 Room::Room() {
-    neighboringRooms = new NeighboringRoom*[4];
     hasForest = false;
+}
+
+Room::~Room() {
+    delete northRoom;
+    delete southRoom;
+    delete eastRoom;
+    delete westRoom;
+}
+
+void Room::setNorthRoom(Room* northRoom) {
+    this->northRoom = northRoom;
+}
+
+void Room::setSouthRoom(Room* southRoom) {
+    this->southRoom = southRoom;
+}
+
+void Room::setEastRoom(Room* eastRoom) {
+    this->eastRoom = eastRoom;
+}
+
+void Room::setWestRoom(Room* westRoom) {
+    this->westRoom = westRoom;
 }

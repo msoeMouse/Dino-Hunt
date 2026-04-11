@@ -10,9 +10,11 @@
 DinoHunt::DinoHunt() {
     gridHeight = 6;
     gridWidth = 6;
+    raptorCount = 2;
+    hazardCount = 4;
+    gameOver = false;
 
     rooms = new Room[gridWidth][gridHeight];
-
 }
 
 void DinoHunt::start() {
@@ -54,8 +56,17 @@ void DinoHunt::displayRules() {
 void DinoHunt::setAdjacentRooms() {
     for (int row = 0; row < gridWidth; row++) {
         for (int col = 0; col < gridHeight; col++) {
-            if (row > 0) {
-                //rooms[row][col].
+            if (row > 0) { //check if upwards room can exist
+                rooms[row][col].setNorthRoom(rooms[row-1][col]);
+            }
+            if (row < gridWidth - 1) { //check if downwards room exists
+                rooms[row][col].setSouthRoom(rooms[row+1][col]);
+            }
+            if (col < gridWidth - 1) { //east room
+                rooms[row][col].setEastRoom(rooms[row][col+1]);
+            }
+            if (col > 0) { // west/left room
+                rooms[row][col].setWestRoom(rooms[row][col-1]);
             }
         }
     }
