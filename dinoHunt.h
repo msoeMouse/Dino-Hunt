@@ -41,6 +41,15 @@ private:
      * @brief displays a prompt for controls, waits for user input
      */
     void controlPrompt();
+
+    /**
+     * @brief Makes the rooms traversible for the player and other entities
+     * For each room in the rooms array, notify them of their adjacent rooms. These rooms should be next
+     * to them on the array, but remain null if outside the bounds of the grid.
+     * These represent legal connections between rooms.
+     */
+    void setAdjacentRooms();
+
 };
 
 #endif

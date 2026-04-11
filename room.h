@@ -12,25 +12,15 @@ private:
 
 public:
     Room();
+    /**
+     * @brief calls a static method to give hint text for everything on this tile
+     */
     void hintText();
     Room* getNeighboringRooms();
-    void setDenseForest(bool hasForest);
-};
-
-class RoomObject {
-protected:
-    Room* currentRoom;
-public:
-    RoomObject();
-    RoomObject(Room* currentRoom);
-
     /**
-     * @brief displays hint text to let the player know an object is nearby
-     * @param roomReference checks against rooms the player is nearby to give the hint
+     * @brief When a dense forest is created, call this method so the tile can override hint text
      */
-    virtual void giveHint(Room* roomReference);
-    virtual void playerInteraction(Room* playersRoom);
-    void remove();
+    void setDenseForest(bool hasForest);
 };
 
 #endif //DINO_HUNT_ROOM_H

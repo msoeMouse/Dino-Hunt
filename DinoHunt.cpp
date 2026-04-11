@@ -11,6 +11,8 @@ DinoHunt::DinoHunt() {
     gridHeight = 6;
     gridWidth = 6;
 
+    rooms = new Room[gridWidth][gridHeight];
+
 }
 
 void DinoHunt::start() {
@@ -47,6 +49,16 @@ void DinoHunt::displayRules() {
 
     std::cout << "7. You can move in any 4 directions" << std::endl;
     std::cout << "----------------------------------------------------------------------" << std::endl;
+}
+
+void DinoHunt::setAdjacentRooms() {
+    for (int row = 0; row < gridWidth; row++) {
+        for (int col = 0; col < gridHeight; col++) {
+            if (row > 0) {
+                //rooms[row][col].
+            }
+        }
+    }
 }
 
 void DinoHunt::controlPrompt() {
