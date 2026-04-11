@@ -5,6 +5,7 @@
 #ifndef DINO_HUNT_HAZARDS_H
 #define DINO_HUNT_HAZARDS_H
 #include "room.h"
+#include "roomObject.h"
 
 /**
  * @brief A static hazard that can be in a room

@@ -12,6 +12,8 @@ public:
     RoomObject();
     RoomObject(Room* currentRoom);
 
+    virtual ~RoomObject();
+
     /**
      * @brief displays hint text to let the player know an object is nearby
      * @param roomReference checks against rooms the player is nearby to give the hint
