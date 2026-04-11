@@ -4,6 +4,7 @@
 
 #ifndef DINO_HUNT_ROOM_OBJECT_H
 #define DINO_HUNT_ROOM_OBJECT_H
+#include "room.h"
 
 class RoomObject {
 protected:
