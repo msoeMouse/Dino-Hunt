@@ -6,6 +6,7 @@
 #ifndef DINO_HUNT_WEAPON_H
 #define DINO_HUNT_WEAPON_H
 #include "room.h"
+#include "roomObject.h"
 
 /**
  * @brief items the player can pickup
