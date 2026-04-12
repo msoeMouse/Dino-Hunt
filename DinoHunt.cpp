@@ -3,12 +3,11 @@
 //
 
 #include <iostream>
-#include "room.h"
 #include "dinoHunt.h"
 
 // Seperates the DinoHunt logic from the main method
 
-DinoHunt::DinoHunt() : gridSize(6), raptorCount(2), hazardCount(4), gameOver(false) {}
+DinoHunt::DinoHunt() : gridSize(6), raptorCount(2), hazardCount(4), rooms{}, gameOver(false) {}
 
 void DinoHunt::start() {
     std::cout << "Welcome to Dino Hunt! Your goal: Hunt a T-Rex" << std::endl

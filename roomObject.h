@@ -12,8 +12,7 @@ protected:
 public:
     RoomObject();
     RoomObject(Room* currentRoom);
-
-    virtual ~RoomObject();
+    ~RoomObject();
 
     /**
      * @brief displays hint text to let the player know an object is nearby
