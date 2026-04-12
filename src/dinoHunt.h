@@ -17,7 +17,6 @@ class DinoHunt {
     bool gameOver;
     //Player player;
     bool debugMode;
-    RoomObject* objects;
 
 public:
     /**
@@ -34,9 +33,11 @@ public:
      */
     void start();
 
-    void setGameOver(bool state) {
-        gameOver = state;
-    }
+    /**
+     * @brief sets the game over state
+     * @param state if true, the game is over
+     */
+    void setGameOver(bool state);
 
 private:
     /**

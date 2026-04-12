@@ -13,8 +13,7 @@
 
 // Seperates the DinoHunt logic from the main method
 
-DinoHunt::DinoHunt() : gridSize(6), rooms{},
-gameOver(false), debugMode(false), objects{} {}
+DinoHunt::DinoHunt() : gridSize(6), rooms{}, gameOver(false), debugMode(false) {}
 
 void DinoHunt::start() {
     std::cout << "Welcome to Dino Hunt! Your goal: Hunt a T-Rex" << std::endl
@@ -24,10 +23,14 @@ void DinoHunt::start() {
     std::cout << "------------------------------------------------------" << std::endl;
 
     setAdjacentRooms();
-
+    initializeObjects();
 
     displayRules();
     controlPrompt();
+}
+
+void DinoHunt::setGameOver(bool state) {
+    this->gameOver = state;
 }
 
 void DinoHunt::displayRules() {
@@ -79,17 +82,39 @@ void DinoHunt::initializeObjects() {
     //add player somewhere
 
     //Rex
-    objects.push_back(new Rex(findEmptySpace()));
+    createObject("rex");
     //Raptors
-    objects.push_back(new Raptor(findEmptySpace()));
-    objects.push_back(new Raptor(findEmptySpace()));
+    createObject("raptor");
+    createObject("raptor");
     //Hazards
-    objects.push_back(new DenseForest(rooms[rand()%gridSize][rand()%gridSize]));
-    objects.push_back(new DenseForest(rooms[rand()%gridSize][rand()%gridSize]));
-    objects.push_back(new Pit(findEmptySpace()));
-    objects.push_back(new Pit(findEmptySpace()));
+    new DenseForest(rooms[rand()%gridSize][rand()%gridSize]);
+    new DenseForest(rooms[rand()%gridSize][rand()%gridSize]);
+    createObject("pit");
+    createObject("pit");
     //Ammo - add player as second parameter
     //objects.push_back(new DartGun(rooms[rand()%gridSize][rand()%gridSize], player));
+}
+
+void DinoHunt::createObject(std::string type) {
+    Room* randomRoom = findEmptySpace();
+    if (type == "rex") {
+        randomRoom->addObject(new Rex(randomRoom));
+    } else if (type == "raptor") {
+        randomRoom->addObject(new Raptor(randomRoom));
+    } else if (type == "pterodactyl") {
+
+    } else if (type == "denseforest") {
+        randomRoom->addObject(new DenseForest(randomRoom));
+    } else if (type == "pit") {
+        randomRoom->addObject(new Pit(randomRoom));
+    } else if (type == "weapon") {
+        if (rand() % 2 > 1) {
+            //randomRoom->addObject(new DartGun(randomRoom));
+        } else {
+            //randomRoom->addObject(new DartGun(randomRoom));
+        }
+    }
+    delete randomRoom;
 }
 
 Room* DinoHunt::findEmptySpace() {
