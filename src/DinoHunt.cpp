@@ -8,7 +8,8 @@
 
 // Seperates the DinoHunt logic from the main method
 
-DinoHunt::DinoHunt() : gridSize(6), raptorCount(2), hazardCount(4), rooms{}, gameOver(false) {}
+DinoHunt::DinoHunt() : gridSize(6), raptorCount(2), hazardCount(4), rooms{},
+gameOver(false), debugMode(false) {}
 
 void DinoHunt::start() {
     std::cout << "Welcome to Dino Hunt! Your goal: Hunt a T-Rex" << std::endl
@@ -68,4 +69,19 @@ void DinoHunt::setAdjacentRooms() {
 
 void DinoHunt::controlPrompt() {
     std::cout << "Action: N)orth, S)outh, E)ast, W)est, D)art Gun, H)elp, Q)uit" << std::endl;
+    std::string input;
+    std::cin >> input;
+    handleInput(input);
+}
+
+void DinoHunt::handleInput(std::string input) {
+    if (input == "n") {
+
+    }
+}
+
+void DinoHunt::debugScreen() {
+    if (debugMode) {
+
+    }
 }

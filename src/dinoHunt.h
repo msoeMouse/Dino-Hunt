@@ -5,7 +5,10 @@
 #ifndef DINO_HUNT_H
 #define DINO_HUNT_H
 
+#include <string>
+
 #include "room.h"
+#include "player.h"
 
 class DinoHunt {
     int gridSize;
@@ -14,6 +17,7 @@ class DinoHunt {
     Room* rooms[6][6];
     bool gameOver;
     //Player player;
+    bool debugMode;
 
 public:
     /**
@@ -42,12 +46,30 @@ private:
     void controlPrompt();
 
     /**
+     * @brief handles the user input, case-insensitive
+     * A character is input from controlPrompt(), then this method determines what happens next in the program
+     * n/s/w/e directional input
+     * d fire the dart gun, should bring the user to a separate input screen to choose direct
+     * h bring up the displayRules prompt again
+     * m toggle debug mode
+     * @param input the user's input
+     */
+    void handleInput(std::string input);
+
+    /**
      * @brief Makes the rooms traversible for the player and other entities
      * For each room in the rooms array, notify them of their adjacent rooms. These rooms should be next
      * to them on the array, but remain null if outside the bounds of the grid.
      * These represent legal connections between rooms.
      */
     void setAdjacentRooms();
+
+    /**
+     * @brief show the map in debug mode
+     * When debug mode is enabled, at the start of each turn display a picture of the map, with icons for each
+     * type of object
+     */
+    void debugScreen();
 
 };
 
