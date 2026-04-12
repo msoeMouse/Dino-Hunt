@@ -10,13 +10,13 @@
 
 class RoamingEnemy : public RoomObject {
 public:
-    RoamingEnemy(Room* startRoom) : RoomObject(startRoom) {}
+    RoamingEnemy(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
     void moveRandom() override;
 };
 
 class Rex : public RoamingEnemy {
 public:
-    Rex(Room* startRoom) : RoamingEnemy(startRoom) {}
+    Rex(Room* startRoom, DinoHunt* game) : RoamingEnemy(startRoom, game) {}
 
     void remove() override;
     void giveHint(Room* roomReference) override;
@@ -25,7 +25,7 @@ public:
 
 class Raptor : public RoamingEnemy {
 public:
-    Raptor(Room* startRoom) : RoamingEnemy(startRoom) {}
+    Raptor(Room* startRoom, DinoHunt* game) : RoamingEnemy(startRoom, game) {}
 
     void remove() override;
     void giveHint(Room* roomReference) override;

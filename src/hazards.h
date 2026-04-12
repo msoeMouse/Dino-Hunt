@@ -16,7 +16,7 @@
  */
 class Hazard: public RoomObject {
 public:
-    Hazard(Room* startRoom) : RoomObject(startRoom) {}
+    Hazard(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
 };
 
 /**
@@ -25,7 +25,7 @@ public:
  */
 class Pit: public Hazard {
 public:
-    Pit(Room* startRoom) : Hazard(startRoom) {}
+    Pit(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
     /**
      * End the game if the player shares this room
      * @param playersRoom checks if the current room is the same
@@ -41,7 +41,7 @@ public:
  */
 class DenseForest: public Hazard {
 public:
-    DenseForest(Room* startRoom) : Hazard(startRoom) {}
+    DenseForest(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
     /**
      * Notify the player they are in a dense forest when they walk onto it
      * @param playersRoom checks if the current room is the same
@@ -56,6 +56,7 @@ public:
  */
 class Pterodactyl: public Hazard {
 public:
+    Pterodactyl(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
     void playerInteraction(Room* playersRoom) override;
     void giveHint(Room* roomReference) override;
 };

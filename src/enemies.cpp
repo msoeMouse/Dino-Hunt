@@ -30,13 +30,14 @@ void Rex::giveHint(Room* roomReference) {
 void Rex::playerInteraction(Room* playersRoom) {
     if (currentRoom == playersRoom) {
         std::cout << "The T-Rex has eaten you! Game Over." << std::endl;
-        //Signal DinoHunt that game is lost
+        game->setGameOver(true);
     }
 }
 
 void Rex::remove() {
     std::cout << "You successfully hunter the T-Rex! You win!" << std::endl;
-    //Signal DinoHunt game is won
+    game->setGameOver(true);
+    currentRoom->removeObject(this);
 }
 
 void Raptor::giveHint(Room* roomReference) {
@@ -46,6 +47,7 @@ void Raptor::giveHint(Room* roomReference) {
 void Raptor::playerInteraction(Room* playersRoom) {
     if (currentRoom == playersRoom) {
         std::cout << "A Raptor lunges from the brush! Game Over" << std::endl;
+        game->setGameOver(true);
     }
 }
 
