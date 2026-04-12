@@ -4,7 +4,7 @@
 
 #include "weapons.h"
 
-Weapon::Weapon(Room* currentRoom, Player *player) : RoomObject(currentRoom), player(player) {}
+Weapon::Weapon(Room* currentRoom, DinoHunt* game, Player *player) : RoomObject(currentRoom, game), player(player) {}
 
 Weapon::~Weapon() {
     if (currentRoom) {
@@ -15,13 +15,13 @@ Weapon::~Weapon() {
     }
 }
 
-DartGun::DartGun(Room* currentRoom, Player *player) : Weapon(currentRoom, player) {}
+DartGun::DartGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(currentRoom, game, player) {}
 
 void DartGun::playerInteraction(Room* playersRoom) {
     player->giveDartAmmo(1);
 }
 
-FlareGun::FlareGun(Room* currentRoom, Player *player) : Weapon(currentRoom, player) {}
+FlareGun::FlareGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(currentRoom, game, player) {}
 
 void FlareGun::playerInteraction(Room* playersRoom) {
     player->giveFlareAmmo(1);

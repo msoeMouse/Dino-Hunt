@@ -21,7 +21,7 @@ public:
     /**
      * @brief creates a weapon with a player to give ammo to
      */
-    Weapon(Room* currentRoom, Player* player);
+    Weapon(Room* currentRoom, DinoHunt* game, Player *player);
     ~Weapon() override;
 };
 
@@ -30,7 +30,7 @@ public:
  */
 class DartGun : public Weapon {
 public:
-    DartGun(Player* player);
+    DartGun(Room* currentRoom, DinoHunt* game, Player *player);
     /**
      * Give the player DartGun ammo if they are in this room
      * @param playersRoom checks if the current room is the same
@@ -45,7 +45,7 @@ public:
  */
 class FlareGun : public Weapon {
 public:
-    FlareGun(Player* player);
+    FlareGun(Room* currentRoom, DinoHunt* game, Player *player);
     /**
      * Give the player FlareGun ammo if they are in this room
      * @param playersRoom checks if the current room is the same
