@@ -18,6 +18,12 @@ public:
     Player(Room* startRoom);
 
     /**
+     * @brief gets current room of the player
+     * @return pointer to the room the player is in
+     */
+    Room* getCurrentRoom() const;
+
+    /**
      * @brief gets the Dart Ammo of the player
      * @return amount of ammo in the player's primary weapon
      */

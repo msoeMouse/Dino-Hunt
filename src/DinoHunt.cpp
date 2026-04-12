@@ -24,9 +24,13 @@ void DinoHunt::start() {
 
     setAdjacentRooms();
     initializeObjects();
-
     displayRules();
-    controlPrompt();
+    while (!gameOver) {
+        debugScreen();
+        player->getCurrentRoom()->hintText();
+        controlPrompt();
+    }
+    std::cout << "Game Over. Thanks for playing!" << std::endl;
 }
 
 Player* DinoHunt::getPlayer() {
@@ -126,7 +130,6 @@ void DinoHunt::createObject(std::string type) {
             //randomRoom->addObject(new DartGun(randomRoom));
         }
     }
-    delete randomRoom;
 }
 
 Room* DinoHunt::findEmptySpace() {
@@ -149,8 +152,56 @@ void DinoHunt::controlPrompt() {
 }
 
 void DinoHunt::handleInput(std::string input) {
-    if (input == "n") {
+    if (!input.empty()) {
+        input[0] = std::tolower(input[0]);
+    }
+    Room* current = player->getCurrentRoom();
+    Room* next = nullptr;
 
+    if (input == "n") {
+        next = current->getNorth();
+    } else if (input == "s") {
+        next = current->getSouth();
+    } else if (input == "e") {
+        next = current->getEast();
+    } else if (input == "w") {
+        next = current->getWest();
+    } else if (input == "m") {
+        debugMode = !debugMode;
+    } else if (input == "q") {
+        gameOver = true;
+    } else if (input == "h") {
+        displayRules();
+    } else if (input == "d") {
+        std::cout << "Which direction would you like to shoot? (n, s, e, w)" << std::endl;
+        std::string shootDir;
+        std::cin >> shootDir;
+        player->shootDart(shootDir);
+    }
+
+    if (next != nullptr) {
+        player->moveToRoom(next);
+        processTurn();
+    } else if (input == "n" || input == "s" || input == "e" || input == "w") {
+        std::cout << "The jungle is too thick to pass that way!" << std::endl;
+    }
+}
+
+void DinoHunt::processTurn() {
+    for (int r = 0; r < gridSize; r++) {
+        for (int c = 0; c < gridSize; c++) {
+            std::vector<RoomObject*> occupants = rooms[r][c]->getObjects();
+            for (RoomObject* obj : occupants) {
+                obj->moveRandom();
+            }
+        }
+    }
+
+    Room* pRoom = player->getCurrentRoom();
+    const std::vector<RoomObject*>& finalOccupants = pRoom->getObjects();
+
+    for (size_t i = 0; i < finalOccupants.size(); i++) {
+        finalOccupants[i]->playerInteraction(pRoom);
     }
 }
 

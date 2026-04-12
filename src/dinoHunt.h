@@ -59,6 +59,11 @@ private:
     void displayRules();
 
     /**
+     * @brief Cycles through the game state after a player move
+     */
+    void processTurn();
+
+    /**
      * @brief displays a prompt for controls, waits for user input
      */
     void controlPrompt();

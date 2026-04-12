@@ -17,6 +17,10 @@ void Player::giveDartAmmo(int ammo) {
     dartAmmo += ammo;
 }
 
+Room* Player::getCurrentRoom() const {
+    return currentRoom;
+}
+
 void Player::giveFlareAmmo(int ammo) {
     flareAmmo += ammo;
 }
@@ -31,13 +35,13 @@ void Player::shootDart(std::string direction) {
         std::cout << "You fire a dart " << direction << "!" << std::endl;
 
         Room* checkRoom = nullptr;
-        if (direction == "North") {
+        if (direction == "n") {
             checkRoom = currentRoom->getNorth();
-        } else if (direction == "South") {
+        } else if (direction == "s") {
             checkRoom = currentRoom->getSouth();
-        } else if (direction == "East") {
+        } else if (direction == "e") {
             checkRoom = currentRoom->getEast();
-        } else if (direction == "West") {
+        } else if (direction == "w") {
             checkRoom = currentRoom->getWest();
         }
 
