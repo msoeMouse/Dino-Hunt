@@ -27,6 +27,14 @@ public:
     virtual void playerInteraction(Room* playersRoom);
 
     /**
+     * @brief in debug mode, display an object's icon in its room
+     * If roomReference is the room this object is pointing to, return an icon appropriate for the object.
+     * @param roomReference am I pointing to roomReference?
+     * @return a character
+     */
+    static char debugIcon(Room* roomReference);
+
+    /**
      * @brief remove myself from the game
      */
     virtual void remove();
