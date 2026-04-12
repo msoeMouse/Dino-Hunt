@@ -15,7 +15,8 @@
  * Only one type of hazard can occupy a tile
  */
 class Hazard: public RoomObject {
-
+public:
+    Hazard(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
 };
 
 /**
@@ -24,6 +25,7 @@ class Hazard: public RoomObject {
  */
 class Pit: public Hazard {
 public:
+    Pit(Room* startRoom, DinoHunt* game) : Hazard(startRoom, game) {}
     /**
      * End the game if the player shares this room
      * @param playersRoom checks if the current room is the same
@@ -31,6 +33,7 @@ public:
      */
     void playerInteraction(Room* playersRoom) override;
     void giveHint(Room* roomReference) override;
+    char debugIcon() override;
 };
 
 /**
@@ -39,6 +42,7 @@ public:
  */
 class DenseForest: public Hazard {
 public:
+    DenseForest(Room* startRoom, DinoHunt* game) : Hazard(startRoom, game) {}
     /**
      * Notify the player they are in a dense forest when they walk onto it
      * @param playersRoom checks if the current room is the same
@@ -46,6 +50,7 @@ public:
      */
     void playerInteraction(Room* playersRoom) override;
     void giveHint(Room* roomReference) override;
+    char debugIcon() override;
 };
 
 /**
@@ -53,8 +58,10 @@ public:
  */
 class Pterodactyl: public Hazard {
 public:
+    Pterodactyl(Room* startRoom, DinoHunt* game) : Hazard(startRoom, game) {}
     void playerInteraction(Room* playersRoom) override;
     void giveHint(Room* roomReference) override;
+    char debugIcon() override;
 };
 
 #endif //DINO_HUNT_HAZARDS_H

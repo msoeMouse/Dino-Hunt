@@ -3,8 +3,8 @@
 // Includes the weapon base class and both derived weapons
 //
 
-#ifndef DINO_HUNT_WEAPON_H
-#define DINO_HUNT_WEAPON_H
+#ifndef DINO_HUNT_WEAPONS_H
+#define DINO_HUNT_WEAPONS_H
 #include "room.h"
 #include "roomObject.h"
 #include "player.h"
@@ -21,35 +21,40 @@ public:
     /**
      * @brief creates a weapon with a player to give ammo to
      */
-    Weapon(Room* currentRoom, Player* player) : RoomObject(currentRoom), player(player) {}
+    Weapon(Room* currentRoom, DinoHunt* game, Player *player);
+    ~Weapon() override;
 };
 
 /**
  * @brief Gives more ammo to the default weapon
  */
-class DartGun: public Weapon {
+class DartGun : public Weapon {
 public:
-    DartGun(Room* currentRoom, Player* player) : Weapon(currentRoom, player) {}
+    DartGun(Room* currentRoom, DinoHunt* game, Player *player);
     /**
      * Give the player DartGun ammo if they are in this room
      * @param playersRoom checks if the current room is the same
      * as the room the player is currently in
      */
-    void playerInteraction(Room* playersRoom) override;
+    void playerInteraction(Room* playersRoom);
+    ~DartGun() override;
+    char debugIcon() override;
 };
 
 /**
  * @brief Gives more ammo to the Flare Gun weapon
  */
-class FlareGun: public Weapon {
+class FlareGun : public Weapon {
 public:
-    FlareGun(Room* currentRoom, Player* player) : Weapon(currentRoom, player) {}
+    FlareGun(Room* currentRoom, DinoHunt* game, Player *player);
     /**
      * Give the player FlareGun ammo if they are in this room
      * @param playersRoom checks if the current room is the same
      * as the room the player is currently in
      */
-    void playerInteraction(Room* playersRoom) override;
+    void playerInteraction(Room* playersRoom);
+    ~FlareGun() override;
+    char debugIcon() override;
 };
 
-#endif DINO_HUNT_WEAPON_H
+#endif //DINO_HUNT_WEAPONS_H

@@ -5,13 +5,15 @@
 #ifndef DINO_HUNT_ROOM_OBJECT_H
 #define DINO_HUNT_ROOM_OBJECT_H
 #include "room.h"
+class DinoHunt;
 
 class RoomObject {
 protected:
     Room* currentRoom;
+    DinoHunt* game;
 public:
     RoomObject();
-    RoomObject(Room* currentRoom);
+    RoomObject(Room* currentRoom, DinoHunt* game);
 
     virtual ~RoomObject();
 
@@ -28,9 +30,24 @@ public:
     virtual void playerInteraction(Room* playersRoom);
 
     /**
+     * @brief sets the current room of the object
+     * @param currentRoom room to set it to
+     */
+    void setCurrentRoom(Room* currentRoom);
+
+    /**
+     * @brief in debug mode, display an object's icon in its room
+     * When called as the first object in a room's object list, return an icon appropriate for the object.
+     * @return a character
+     */
+    virtual char debugIcon() = 0;
+
+    /**
      * @brief remove myself from the game
      */
-    void remove();
+    virtual void remove();
+
+    virtual void moveRandom() {}
 };
 
 #endif //DINO_HUNT_ROOM_OBJECT_H

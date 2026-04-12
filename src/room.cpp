@@ -1,0 +1,44 @@
+//
+// Created by bricklj on 4/11/2026.
+//
+
+#include "room.h"
+#include "roomObject.h"
+#include <algorithm>
+
+Room::Room() : northRoom(nullptr), southRoom(nullptr),
+               eastRoom(nullptr), westRoom(nullptr), hasForest(false) {}
+
+Room::~Room() {
+    objects.clear();
+}
+
+void Room::removeObject(RoomObject* obj) {
+    objects.erase(std::remove(objects.begin(), objects.end(), obj), objects.end());
+}
+
+void Room::setDenseForest(bool hasForest) {
+    this->hasForest = hasForest;
+}
+
+void Room::setNorthRoom(Room* northRoom) {
+    this->northRoom = northRoom;
+}
+
+void Room::setSouthRoom(Room* southRoom) {
+    this->southRoom = southRoom;
+}
+
+void Room::setEastRoom(Room* eastRoom) {
+    this->eastRoom = eastRoom;
+}
+
+void Room::setWestRoom(Room* westRoom) {
+    this->westRoom = westRoom;
+}
+
+void Room::hintText() {
+    for (RoomObject* obj : objects) {
+        obj->giveHint(this);
+    }
+}
