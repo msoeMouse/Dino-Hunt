@@ -13,8 +13,6 @@
 
 class DinoHunt {
     int gridSize;
-    int raptorCount;
-    int hazardCount;
     Room* rooms[6][6];
     bool gameOver;
     //Player player;
@@ -49,11 +47,11 @@ private:
 
     /**
      * @brief handles the user input, case-insensitive
-     * A character is input from controlPrompt(), then this method determines what happens next in the program
-     * n/s/w/e directional input
-     * d fire the dart gun, should bring the user to a separate input screen to choose direct
-     * h bring up the displayRules prompt again
-     * m toggle debug mode
+     * A character is input from controlPrompt(), then this method determines what happens next in the program.
+     * n/s/w/e directional input.
+     * d fire the dart gun, should bring the user to a separate input screen to choose direct.
+     * h bring up the displayRules prompt again.
+     * m toggle debug mode.
      * @param input the user's input
      */
     void handleInput(std::string input);
@@ -69,9 +67,24 @@ private:
     /**
      * @brief sets up the objects in the map
      * Creates objects and randomly place them throughout the map
-     * Also adds these objects to the list
      */
     void initializeObjects();
+
+    /**
+     * @brief Adds an object type to a random tile on the grid
+     * Adds an item to the grid (based on type and additional conditions)
+     * This will require calling the room's addObject method AND setting the roomObject reference
+     * @param type String that determines behavior or object to create.
+     */
+    void createObject(std::string type);
+
+    /**
+     * @brief finds a space on the grid not taken by any objects
+     * Randomly select a space in the grid. If it has no objects, return that space. Otherwise, reroll
+     * until the empty space is found.
+     * @return The empty room on the grid.
+     */
+    Room* findEmptySpace();
 
     /**
      * @brief show the map in debug mode

@@ -13,7 +13,7 @@
 
 // Seperates the DinoHunt logic from the main method
 
-DinoHunt::DinoHunt() : gridSize(6), raptorCount(2), hazardCount(4), rooms{},
+DinoHunt::DinoHunt() : gridSize(6), rooms{},
 gameOver(false), debugMode(false), objects{} {}
 
 void DinoHunt::start() {
@@ -79,16 +79,29 @@ void DinoHunt::initializeObjects() {
     //add player somewhere
 
     //Rex
-    objects.push_back(new Rex(rooms[rand()%gridSize][rand()%gridSize]));
+    objects.push_back(new Rex(findEmptySpace()));
     //Raptors
-    objects.push_back(new Raptor(rooms[rand()%gridSize][rand()%gridSize]));
-    objects.push_back(new Raptor(rooms[rand()%gridSize][rand()%gridSize]));
+    objects.push_back(new Raptor(findEmptySpace()));
+    objects.push_back(new Raptor(findEmptySpace()));
     //Hazards
-    objects.push_back(new Pit(rooms[rand()%gridSize][rand()%gridSize]));
     objects.push_back(new DenseForest(rooms[rand()%gridSize][rand()%gridSize]));
     objects.push_back(new DenseForest(rooms[rand()%gridSize][rand()%gridSize]));
+    objects.push_back(new Pit(findEmptySpace()));
+    objects.push_back(new Pit(findEmptySpace()));
     //Ammo - add player as second parameter
     //objects.push_back(new DartGun(rooms[rand()%gridSize][rand()%gridSize], player));
+}
+
+Room* DinoHunt::findEmptySpace() {
+    Room* roomToCheck;
+    bool found = false;
+    do {
+        roomToCheck = rooms[rand()%gridSize][rand()%gridSize];
+        if (roomToCheck->getObjects().size() == 0) {
+            found = true;
+        }
+    } while (!found);
+    return roomToCheck;
 }
 
 void DinoHunt::controlPrompt() {
