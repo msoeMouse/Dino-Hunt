@@ -3,6 +3,7 @@
 //
 
 #include <iostream>
+#include "room.h"
 #include "dinoHunt.h"
 
 // Seperates the DinoHunt logic from the main method

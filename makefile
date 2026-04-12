@@ -1,5 +1,5 @@
 DinoHunt.out: main.o player.o enemies.o room.o roomObject.o hazards.o dinoHunt.o weapons.o
-	g++ main.o library.o book.o -o library.out
+	g++ main.o player.o enemies.o room.o roomObject.o hazards.o dinoHunt.o weapons.o -o DinoHunt.out
 
 main.o: main.cpp
 	g++ -c main.cpp -o main.o
@@ -24,3 +24,9 @@ dinoHunt.o: dinoHunt.h
 
 weapons.o: weapons.h
 	g++ -c weapons.cpp -o weapons.o
+
+run:
+	./DinoHunt.out
+
+clean:
+	rm -f *.o DinoHunt.out

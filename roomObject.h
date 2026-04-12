@@ -29,7 +29,7 @@ public:
     /**
      * @brief remove myself from the game
      */
-    void remove();
+    virtual void remove();
 };
 
 #endif //DINO_HUNT_ROOM_OBJECT_H

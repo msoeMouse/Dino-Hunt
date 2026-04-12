@@ -6,6 +6,7 @@
 #define DINO_HUNT_ENEMIES_H
 
 #include "room.h"
+#include "roomObject.h"
 
 class RoamingEnemy : public RoomObject {
 public:
@@ -19,6 +20,7 @@ public:
 
     void remove() override;
     void giveHint(Room* roomReference) override;
+    void playerInteraction(Room* playersRoom) override;
 };
 
 class Raptor : public RoamingEnemy {
