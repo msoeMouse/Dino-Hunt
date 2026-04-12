@@ -7,9 +7,9 @@
 #include <iostream>
 
 void Pit::playerInteraction(Room* playersRoom) {
-    //add this check when
     if (currentRoom == playersRoom) {
-        //Logic to end the game
+        std::cout << "You fell into a bottomless pit! Game Over" << std::endl;
+        game->setGameOver(true);
     }
 }
 
@@ -29,8 +29,11 @@ void DenseForest::giveHint(Room* roomReference) {
 
 void Pterodactyl::playerInteraction(Room* playersRoom) {
     if (currentRoom == playersRoom) {
-        std::cout << "A pterodactyl picked you up and dropped you somewhere eles!";
-        //teleport the player
+        std::cout << "A pterodactyl picked you up and dropped you somewhere else!";
+        int randRow = std::rand() % 6;
+        int randCol = std::rand() % 6;
+
+        game ->getPlayer()->moveToRoom(game->getRoom(randRow, randCol));
     }
 }
 

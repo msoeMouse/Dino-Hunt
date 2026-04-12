@@ -35,7 +35,7 @@ void Rex::playerInteraction(Room* playersRoom) {
 }
 
 void Rex::remove() {
-    std::cout << "You successfully hunter the T-Rex! You win!" << std::endl;
+    std::cout << "You successfully hunted the T-Rex! You win!" << std::endl;
     game->setGameOver(true);
     currentRoom->removeObject(this);
 }
@@ -45,7 +45,7 @@ char Rex::debugIcon() {
 }
 
 void Raptor::giveHint(Room* roomReference) {
-    std::cout << "You hear a sharp, pradatory screech" << std::endl;
+    std::cout << "You hear a sharp, predatory screech" << std::endl;
 }
 
 void Raptor::playerInteraction(Room* playersRoom) {

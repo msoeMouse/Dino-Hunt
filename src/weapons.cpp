@@ -7,12 +7,8 @@
 Weapon::Weapon(Room* currentRoom, DinoHunt* game, Player *player) : RoomObject(currentRoom, game), player(player) {}
 
 Weapon::~Weapon() {
-    if (currentRoom) {
-        delete currentRoom;
-    }
-    if (player) {
-        delete player;
-    }
+    currentRoom = nullptr;
+    player = nullptr;
 }
 
 DartGun::DartGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(currentRoom, game, player) {}
