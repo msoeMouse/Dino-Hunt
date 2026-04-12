@@ -148,7 +148,12 @@ void DinoHunt::debugScreen() {
         for (int row = 0; row < gridSize; row++) {
             std::cout << horizontalLine << std::endl;
             for (int col = 0; col < gridSize; col++) {
-                std::cout << "|" << "A";
+                std::cout << "|";
+                if (rooms[row][col]->getObjects().size() > 0) {
+                    std::cout << rooms[row][col]->getObjects().at(0);
+                } else {
+                    std::cout << ".";
+                }
             }
             std::cout << "|" << std::endl;
         }

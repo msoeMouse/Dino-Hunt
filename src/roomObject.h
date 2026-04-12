@@ -37,11 +37,10 @@ public:
 
     /**
      * @brief in debug mode, display an object's icon in its room
-     * If roomReference is the room this object is pointing to, return an icon appropriate for the object.
-     * @param roomReference am I pointing to roomReference?
+     * When called as the first object in a room's object list, return an icon appropriate for the object.
      * @return a character
      */
-    static char debugIcon(Room* roomReference);
+    virtual char debugIcon() = 0;
 
     /**
      * @brief remove myself from the game

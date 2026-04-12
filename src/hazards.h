@@ -33,6 +33,7 @@ public:
      */
     void playerInteraction(Room* playersRoom) override;
     void giveHint(Room* roomReference) override;
+    char debugIcon() override;
 };
 
 /**
@@ -49,6 +50,7 @@ public:
      */
     void playerInteraction(Room* playersRoom) override;
     void giveHint(Room* roomReference) override;
+    char debugIcon() override;
 };
 
 /**
@@ -59,6 +61,7 @@ public:
     Pterodactyl(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
     void playerInteraction(Room* playersRoom) override;
     void giveHint(Room* roomReference) override;
+    char debugIcon() override;
 };
 
 #endif //DINO_HUNT_HAZARDS_H

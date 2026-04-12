@@ -21,8 +21,16 @@ void DartGun::playerInteraction(Room* playersRoom) {
     player->giveDartAmmo(1);
 }
 
+char DartGun::debugIcon() {
+    return 'd';
+}
+
 FlareGun::FlareGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(currentRoom, game, player) {}
 
 void FlareGun::playerInteraction(Room* playersRoom) {
     player->giveFlareAmmo(1);
+}
+
+char FlareGun::debugIcon() {
+    return '>';
 }

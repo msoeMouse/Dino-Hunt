@@ -37,3 +37,16 @@ void Pterodactyl::playerInteraction(Room* playersRoom) {
 void Pterodactyl::giveHint(Room* roomReference) {
     std::cout << "You hear leathery wings flap" << std::endl;
 }
+
+//debug icons
+char Pit::debugIcon() {
+    return '%';
+}
+
+char DenseForest::debugIcon() {
+    return '@';
+}
+
+char Pterodactyl::debugIcon() {
+    return '&';
+}

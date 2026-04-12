@@ -21,6 +21,7 @@ public:
     void remove() override;
     void giveHint(Room* roomReference) override;
     void playerInteraction(Room* playersRoom) override;
+    char debugIcon() override;
 };
 
 class Raptor : public RoamingEnemy {
@@ -30,6 +31,7 @@ public:
     void remove() override;
     void giveHint(Room* roomReference) override;
     void playerInteraction(Room* playersRoom) override;
+    char debugIcon() override;
 
 };
 #endif //DINO_HUNT_ENEMIES_H

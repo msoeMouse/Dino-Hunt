@@ -40,6 +40,10 @@ void Rex::remove() {
     currentRoom->removeObject(this);
 }
 
+char Rex::debugIcon() {
+    return '$';
+}
+
 void Raptor::giveHint(Room* roomReference) {
     std::cout << "You hear a sharp, pradatory screech" << std::endl;
 }
@@ -53,4 +57,8 @@ void Raptor::playerInteraction(Room* playersRoom) {
 
 void Raptor::remove() {
     std::cout << "You defeated a Raptor!" << std::endl;
+}
+
+char Raptor::debugIcon() {
+    return 'r';
 }

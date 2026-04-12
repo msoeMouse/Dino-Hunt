@@ -38,6 +38,7 @@ public:
      */
     void playerInteraction(Room* playersRoom);
     ~DartGun() override;
+    char debugIcon() override;
 };
 
 /**
@@ -53,6 +54,7 @@ public:
      */
     void playerInteraction(Room* playersRoom);
     ~FlareGun() override;
+    char debugIcon() override;
 };
 
 #endif //DINO_HUNT_WEAPONS_H
