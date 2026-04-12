@@ -19,7 +19,7 @@ class DinoHunt {
     bool gameOver;
     //Player player;
     bool debugMode;
-    std::vector<RoomObject*> objects;
+    RoomObject* objects;
 
 public:
     /**
@@ -35,6 +35,10 @@ public:
      * @brief handles logic for starting the game, displaying intro text
      */
     void start();
+
+    void setGameOver(bool state) {
+        gameOver = state;
+    }
 
 private:
     /**

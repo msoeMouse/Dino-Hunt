@@ -7,7 +7,7 @@
 
 RoomObject::RoomObject() : currentRoom(nullptr) {}
 
-RoomObject::RoomObject(Room* currentRoom) : currentRoom(currentRoom) {}
+RoomObject::RoomObject(Room* currentRoom, DinoHunt* game) : currentRoom(currentRoom), game(game) {}
 
 RoomObject::~RoomObject() {
     currentRoom = nullptr;

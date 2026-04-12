@@ -5,13 +5,15 @@
 #ifndef DINO_HUNT_ROOM_OBJECT_H
 #define DINO_HUNT_ROOM_OBJECT_H
 #include "room.h"
+class DinoHunt;
 
 class RoomObject {
 protected:
     Room* currentRoom;
+    DinoHunt* game;
 public:
     RoomObject();
-    RoomObject(Room* currentRoom);
+    RoomObject(Room* currentRoom, DinoHunt* game);
 
     virtual ~RoomObject();
 
