@@ -27,7 +27,43 @@ void Player::shootDart(std::string direction) {
     if (dartAmmo > 0) {
         dartAmmo--;
         std::cout << "You fire a dart " << direction << "!" << std::endl;
-        // Check rooms in direction for potential enemy
+
+        Room* checkRoom = nullptr;
+        if (direction == "North") {
+            checkRoom = currentRoom->getNorth();
+        } else if (direction == "South") {
+            checkRoom = currentRoom->getSouth();
+        } else if (direction == "East") {
+            checkRoom = currentRoom->getEast();
+        } else if (direction == "West") {
+            checkRoom = currentRoom->getWest();
+        }
+
+        bool hit = false;
+        while (checkRoom != nullptr && !hit) {
+            const std::vector<RoomObject*>& roomObjects = checkRoom->getObjects();
+
+            if (!roomObjects.empty()) {
+                roomObjects[0]->remove();
+                hit = true;
+                std::cout << "The dart hit something in the distance!" << std::endl;
+            } else {
+                if (direction == "North") {
+                    checkRoom = checkRoom->getNorth();
+                } else if (direction == "South") {
+                    checkRoom = checkRoom->getSouth();
+                } else if (direction == "East") {
+                    checkRoom = checkRoom->getEast();
+                } else if (direction == "West") {
+                    checkRoom = checkRoom->getWest();
+                }
+            }
+        }
+
+        if (!hit) {
+            std::cout << "The dart missed and vanished into the trees." << std::endl;
+        }
+
     } else {
         std::cout << "No darts left!" << std::endl;
     }
