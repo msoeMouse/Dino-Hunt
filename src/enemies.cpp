@@ -3,6 +3,7 @@
 //
 
 #include "enemies.h"
+#include "dinoHunt.h"
 #include <iostream>
 #include <vector>
 

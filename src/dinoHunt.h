@@ -15,7 +15,7 @@ class DinoHunt {
     int gridSize;
     Room* rooms[6][6];
     bool gameOver;
-    //Player player;
+    Player* player;
     bool debugMode;
 
 public:
@@ -39,6 +39,19 @@ public:
      */
     void setGameOver(bool state);
 
+    /**
+     * @brief Provides access to player object
+     * @return Pointer to current player
+     */
+    Player* getPlayer();
+
+    /**
+     * Returns a specific room based on coordinates
+     * @param row The row index
+     * @param col The column index
+     * @return Pointer to the Room at that location
+     */
+    Room* getRoom(int row, int col);
 private:
     /**
      * @brief display the rules of the game

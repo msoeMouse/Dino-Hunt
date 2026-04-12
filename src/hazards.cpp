@@ -3,7 +3,8 @@
 //
 
 #include "hazards.h"
-
+#include "dinoHunt.h"
+#include "player.h"
 #include <iostream>
 
 void Pit::playerInteraction(Room* playersRoom) {

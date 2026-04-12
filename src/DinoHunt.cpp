@@ -29,6 +29,17 @@ void DinoHunt::start() {
     controlPrompt();
 }
 
+Player* DinoHunt::getPlayer() {
+    return &player;
+}
+
+Room* DinoHunt::getRoom(int row, int col) {
+    if (row >= 0 && row < gridSize && col >= 0 && col < gridSize) {
+        return rooms[row][col];
+    }
+    return nullptr;
+}
+
 void DinoHunt::setGameOver(bool state) {
     this->gameOver = state;
 }
@@ -79,7 +90,8 @@ void DinoHunt::setAdjacentRooms() {
 }
 
 void DinoHunt::initializeObjects() {
-    //add player somewhere
+    Room* startRoom = findEmptySpace();
+    player = new Player(startRoom);
 
     //Rex
     createObject("rex");
@@ -150,7 +162,7 @@ void DinoHunt::debugScreen() {
             for (int col = 0; col < gridSize; col++) {
                 std::cout << "|";
                 if (rooms[row][col]->getObjects().size() > 0) {
-                    std::cout << rooms[row][col]->getObjects().at(0);
+                    std::cout << rooms[row][col]->getObjects().at(0)->debugIcon();
                 } else {
                     std::cout << ".";
                 }
