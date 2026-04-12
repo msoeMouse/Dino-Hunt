@@ -3,8 +3,8 @@
 // Includes the weapon base class and both derived weapons
 //
 
-#ifndef DINO_HUNT_WEAPON_H
-#define DINO_HUNT_WEAPON_H
+#ifndef DINO_HUNT_WEAPONS_H
+#define DINO_HUNT_WEAPONS_H
 #include "room.h"
 #include "roomObject.h"
 
@@ -49,4 +49,4 @@ public:
     void playerInteraction(Room* playersRoom);
 };
 
-#endif //DINO_HUNT_WEAPON_H
+#endif //DINO_HUNT_WEAPONS_H
