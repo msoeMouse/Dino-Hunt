@@ -23,3 +23,7 @@ void RoomObject::remove() {
     currentRoom = nullptr;
     delete this;
 }
+
+void RoomObject::setCurrentRoom(Room* currentRoom) {
+    this->currentRoom = currentRoom;
+}

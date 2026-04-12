@@ -8,6 +8,7 @@
 #include <string>
 
 #include "room.h"
+#include "roomObject.h"
 #include "player.h"
 
 class DinoHunt {
@@ -18,6 +19,7 @@ class DinoHunt {
     bool gameOver;
     //Player player;
     bool debugMode;
+    RoomObject* objects;
 
 public:
     /**
@@ -63,6 +65,18 @@ private:
      * These represent legal connections between rooms.
      */
     void setAdjacentRooms();
+
+    /**
+     * @brief sets up the objects in the map
+     * Creates objects and randomly place them throughout the map
+     * Also adds these objects to the list
+     */
+    void initializeObjects();
+
+    /**
+     * @brief adds an individual object to the map and the list
+     */
+    void addObject(RoomObject* object);
 
     /**
      * @brief show the map in debug mode
