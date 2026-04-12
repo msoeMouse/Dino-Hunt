@@ -15,6 +15,10 @@ void Player::giveDartAmmo(int ammo) {
     dartAmmo += ammo;
 }
 
+int Player::getFlareAmmo() const {
+    return flareAmmo;
+}
+
 void Player::giveFlareAmmo(int ammo) {
     flareAmmo += ammo;
 }

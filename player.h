@@ -19,6 +19,7 @@ public:
 
     int getDartAmmo() const;
     void giveDartAmmo(int ammo);
+    int getFlareAmmo() const;
     void giveFlareAmmo(int ammo);
 
     void shootDart(std::string direction);
