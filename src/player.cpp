@@ -3,6 +3,8 @@
 //
 
 #include "player.h"
+#include "room.h"
+#include "roomObject.h"
 #include <iostream>
 
 Player::Player(Room* startRoom) : currentRoom(startRoom), dartAmmo(5), flareAmmo(0) {}
