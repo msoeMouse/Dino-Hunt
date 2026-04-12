@@ -11,7 +11,7 @@
 class RoamingEnemy : public RoomObject {
 public:
     RoamingEnemy(Room* startRoom) : RoomObject(startRoom) {}
-    virtual void moveRandom();
+    void moveRandom() override;
 };
 
 class Rex : public RoamingEnemy {

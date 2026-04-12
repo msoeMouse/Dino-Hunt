@@ -3,20 +3,21 @@
 //
 
 #include "room.h"
+#include <algorithm>
 
-Room::Room() {
-    hasForest = false;
-    northRoom = nullptr;
-    eastRoom = nullptr;
-    southRoom = nullptr;
-    westRoom = nullptr;
-}
+Room::Room() : northRoom(nullptr), southRoom(nullptr),
+               eastRoom(nullptr), westRoom(nullptr), hasForest(false) {}
 
 Room::~Room() {
-    delete northRoom;
-    delete southRoom;
-    delete eastRoom;
-    delete westRoom;
+    objects.clear();
+}
+
+void Room::removeObject(RoomObject* obj) {
+    objects.erase(std::remove(objects.begin(), objects.end(), obj), objects.end());
+}
+
+void Room::setDenseForest(bool hasForest) {
+    this->hasForest = hasForest;
 }
 
 void Room::setNorthRoom(Room* northRoom) {
@@ -33,4 +34,10 @@ void Room::setEastRoom(Room* eastRoom) {
 
 void Room::setWestRoom(Room* westRoom) {
     this->westRoom = westRoom;
+}
+
+void Room::hintText() {
+    for (RoomObject* obj : objects) {
+        obj->giveHint(this);
+    }
 }

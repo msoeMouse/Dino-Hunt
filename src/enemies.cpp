@@ -4,9 +4,23 @@
 
 #include "enemies.h"
 #include <iostream>
+#include <vector>
 
 void RoamingEnemy::moveRandom() {
-    //Update currentRoom to a random neighbor
+    std::vector<Room*> validOptions;
+    if (currentRoom->getNorth()) validOptions.push_back(currentRoom->getNorth());
+    if (currentRoom->getSouth()) validOptions.push_back(currentRoom->getSouth());
+    if (currentRoom->getEast()) validOptions.push_back(currentRoom->getEast());
+    if (currentRoom->getWest()) validOptions.push_back(currentRoom->getWest());
+
+    if (!validOptions.empty()) {
+        int index = std::rand() % validOptions.size();
+        Room* nextRoom = validOptions[index];
+
+        currentRoom->removeObject(this);
+        currentRoom = nextRoom;
+        currentRoom->addObject(this);
+    }
 }
 
 void Rex::giveHint(Room* roomReference) {
