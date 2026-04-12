@@ -15,7 +15,8 @@
  * Only one type of hazard can occupy a tile
  */
 class Hazard: public RoomObject {
-
+public:
+    Hazard(Room* startRoom) : RoomObject(startRoom) {}
 };
 
 /**
@@ -24,6 +25,7 @@ class Hazard: public RoomObject {
  */
 class Pit: public Hazard {
 public:
+    Pit(Room* startRoom) : Hazard(startRoom) {}
     /**
      * End the game if the player shares this room
      * @param playersRoom checks if the current room is the same
@@ -39,6 +41,7 @@ public:
  */
 class DenseForest: public Hazard {
 public:
+    DenseForest(Room* startRoom) : Hazard(startRoom) {}
     /**
      * Notify the player they are in a dense forest when they walk onto it
      * @param playersRoom checks if the current room is the same

@@ -19,7 +19,7 @@ class DinoHunt {
     bool gameOver;
     //Player player;
     bool debugMode;
-    RoomObject* objects;
+    std::vector<RoomObject*> objects;
 
 public:
     /**
@@ -72,11 +72,6 @@ private:
      * Also adds these objects to the list
      */
     void initializeObjects();
-
-    /**
-     * @brief adds an individual object to the map and the list
-     */
-    void addObject(RoomObject* object);
 
     /**
      * @brief show the map in debug mode

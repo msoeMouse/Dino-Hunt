@@ -5,6 +5,11 @@
 #include <iostream>
 #include "room.h"
 #include "dinoHunt.h"
+//items to add to the field
+#include "player.h"
+#include "enemies.h"
+#include "hazards.h"
+#include "weapons.h"
 
 // Seperates the DinoHunt logic from the main method
 
@@ -72,11 +77,18 @@ void DinoHunt::setAdjacentRooms() {
 
 void DinoHunt::initializeObjects() {
     //add player somewhere
-}
 
-void DinoHunt::addObject(RoomObject* object) {
-    object->setCurrentRoom(rooms[rand()][rand()]);
-    objects.add(object);
+    //Rex
+    objects.push_back(new Rex(rooms[rand()%gridSize][rand()%gridSize]));
+    //Raptors
+    objects.push_back(new Raptor(rooms[rand()%gridSize][rand()%gridSize]));
+    objects.push_back(new Raptor(rooms[rand()%gridSize][rand()%gridSize]));
+    //Hazards
+    objects.push_back(new Pit(rooms[rand()%gridSize][rand()%gridSize]));
+    objects.push_back(new DenseForest(rooms[rand()%gridSize][rand()%gridSize]));
+    objects.push_back(new DenseForest(rooms[rand()%gridSize][rand()%gridSize]));
+    //Ammo - add player as second parameter
+    //objects.push_back(new DartGun(rooms[rand()%gridSize][rand()%gridSize], player));
 }
 
 void DinoHunt::controlPrompt() {

@@ -7,6 +7,7 @@
 #define DINO_HUNT_WEAPONS_H
 #include "room.h"
 #include "roomObject.h"
+#include "player.h"
 
 /**
  * @brief items the player can pickup
@@ -15,38 +16,43 @@
  */
 class Weapon: public RoomObject {
 protected:
-    //Player* player;
+    Player* player;
 public:
     /**
      * @brief creates a weapon with a player to give ammo to
      */
-    //Weapon(Player* player);
+    Weapon(Room* currentRoom, Player* player);
+    ~Weapon() override;
 };
 
 /**
  * @brief Gives more ammo to the default weapon
  */
-class DartGun: public Weapon {
+class DartGun : public Weapon {
 public:
+    DartGun(Player* player);
     /**
      * Give the player DartGun ammo if they are in this room
      * @param playersRoom checks if the current room is the same
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom);
+    ~DartGun() override;
 };
 
 /**
  * @brief Gives more ammo to the Flare Gun weapon
  */
-class FlareGun: public Weapon {
+class FlareGun : public Weapon {
 public:
+    FlareGun(Player* player);
     /**
      * Give the player FlareGun ammo if they are in this room
      * @param playersRoom checks if the current room is the same
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom);
+    ~FlareGun() override;
 };
 
 #endif //DINO_HUNT_WEAPONS_H
