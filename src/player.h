@@ -17,12 +17,39 @@ private:
 public:
     Player(Room* startRoom);
 
+    /**
+     * @brief gets the Dart Ammo of the player
+     * @return amount of ammo in the player's primary weapon
+     */
     int getDartAmmo() const;
+
+    /**
+     * @brief Increments the player's primary ammo
+     * @param ammo amount of ammo to give
+     */
     void giveDartAmmo(int ammo);
+
+    /**
+     * @brief Increments the player's secondary ammo
+     * @param ammo amount of ammo to give
+     */
     void giveFlareAmmo(int ammo);
 
+    /**
+     * @brief Shoots a dart in a given direction
+     * @param direction north, south, east, or west
+     */
     void shootDart(std::string direction);
+
+    /**
+     * @brief Shoots a flare, revealing nearby tiles
+     */
     void shootFlare();
+
+    /**
+     * @brief Changes the currentRoom pointer to destination
+     * @param destination room to move the player to
+     */
     void moveToRoom(Room* destination);
 };
 #endif //DINO_HUNT_PLAYER_H
