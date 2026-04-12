@@ -79,6 +79,45 @@ void Player::shootFlare() {
     if (flareAmmo > 0) {
         flareAmmo--;
         std::cout << "A flare lights up the nearby jungle!" << std::endl;
-        // Reveal neighboring square hazards
+        std::pair<Room*, std::string> neighbors[] = {
+            {currentRoom->getNorth(), "North"},
+            {currentRoom->getSouth(), "South"},
+            {currentRoom->getEast(), "East"},
+            {currentRoom->getWest(), "West"}
+        };
+        for (const auto& neighbor : neighbors) {
+            const Room* r = neighbor.first;
+            std::string dir = neighbor.second;
+
+            if (r != nullptr) {
+                const std::vector<RoomObject*>& objects = r->getObjects();
+                if (objects.empty()) {
+                    std::cout << "To the " << dir << ": Clear" << std::endl;
+                } else {
+                    determineHazard(dir, objects);
+                }
+            } else {
+                std::cout << "To the " << dir << ": Wall" << std::endl;
+            }
+        }
+        std::cout << std::endl;
+    } else {
+        std::cout << "Out of flares" << std::endl;
+    }
+}
+
+void Player::determineHazard(std::string dir, const std::vector<RoomObject *> &objects) {
+    std::cout << "To the " << dir << ":" << std::endl;
+    for (RoomObject* obj : objects) {
+        char icon = obj->debugIcon();
+        std::string name = "Unknown Hazard";
+        if (icon == '$') name = "T-Rex";
+        else if (icon == 'r') name = "Raptor";
+        else if (icon == '%') name = "Pit";
+        else if (icon == '@') name = "Dense forest";
+        else if (icon == '&') name = "Pterodactyl";
+        else if (icon == 'd') name = "Dart Gun ammo";
+        else if (icon == '>') name = "Flare Gun ammo";
+        std::cout << "  - " << name << std::endl;
     }
 }

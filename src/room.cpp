@@ -40,18 +40,15 @@ void Room::setWestRoom(Room* westRoom) {
 
 void Room::hintText() {
     const std::vector<Room*> neighbors = {northRoom, southRoom, eastRoom, westRoom};
-
     for (const Room* neighbor : neighbors) {
         if (neighbor != nullptr) {
             bool forestPresent = false;
-
             for (RoomObject* obj : neighbor->getObjects()) {
                 if (obj->debugIcon() == '@') {
                     forestPresent = true;
                     break;
                 }
             }
-
             if (forestPresent) {
                 std::cout << "A nearby forest blocks your view." << std::endl;
             } else {

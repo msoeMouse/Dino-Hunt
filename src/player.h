@@ -47,6 +47,8 @@ public:
      */
     void shootDart(std::string direction);
 
+    void determineHazard(std::string dir, const std::vector<RoomObject *> &objects);
+
     /**
      * @brief Shoots a flare, revealing nearby tiles
      */
