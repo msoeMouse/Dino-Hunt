@@ -13,7 +13,8 @@
 
 // Seperates the DinoHunt logic from the main method
 
-DinoHunt::DinoHunt() : gridSize(6), rooms{}, gameOver(false), debugMode(false) {}
+DinoHunt::DinoHunt() : gridSize(6), rooms{}, gameOver(false), debugMode(false),
+player(nullptr) {}
 
 void DinoHunt::start() {
     std::cout << "Welcome to Dino Hunt! Your goal: Hunt a T-Rex" << std::endl
@@ -158,21 +159,21 @@ void DinoHunt::handleInput(std::string input) {
     Room* current = player->getCurrentRoom();
     Room* next = nullptr;
 
-    if (input == "n") {
+    if (input == "n" || input == "N") {
         next = current->getNorth();
-    } else if (input == "s") {
+    } else if (input == "s" || input == "S") {
         next = current->getSouth();
-    } else if (input == "e") {
+    } else if (input == "e" || input == "E") {
         next = current->getEast();
-    } else if (input == "w") {
+    } else if (input == "w" || input == "W") {
         next = current->getWest();
-    } else if (input == "m") {
+    } else if (input == "m" || input == "M") {
         debugMode = !debugMode;
-    } else if (input == "q") {
+    } else if (input == "q" || input == "Q") {
         gameOver = true;
-    } else if (input == "h") {
+    } else if (input == "h" || input == "H") {
         displayRules();
-    } else if (input == "d") {
+    } else if (input == "d" || input == "D") {
         std::cout << "Which direction would you like to shoot? (n, s, e, w)" << std::endl;
         std::string shootDir;
         std::cin >> shootDir;
