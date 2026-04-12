@@ -35,13 +35,13 @@ void Player::shootDart(std::string direction) {
         std::cout << "You fire a dart " << direction << "!" << std::endl;
 
         Room* checkRoom = nullptr;
-        if (direction == "n") {
+        if (direction == "n" || direction == "N") {
             checkRoom = currentRoom->getNorth();
-        } else if (direction == "s") {
+        } else if (direction == "s" || direction == "S") {
             checkRoom = currentRoom->getSouth();
-        } else if (direction == "e") {
+        } else if (direction == "e" || direction == "E") {
             checkRoom = currentRoom->getEast();
-        } else if (direction == "w") {
+        } else if (direction == "w" || direction == "W") {
             checkRoom = currentRoom->getWest();
         }
 
