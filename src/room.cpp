@@ -3,6 +3,7 @@
 //
 
 #include "room.h"
+#include "roomObject.h"
 #include <algorithm>
 
 Room::Room() : northRoom(nullptr), southRoom(nullptr),

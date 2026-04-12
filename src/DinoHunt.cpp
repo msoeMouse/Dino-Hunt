@@ -30,7 +30,7 @@ void DinoHunt::start() {
 }
 
 Player* DinoHunt::getPlayer() {
-    return &player;
+    return player;
 }
 
 Room* DinoHunt::getRoom(int row, int col) {

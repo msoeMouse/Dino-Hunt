@@ -30,3 +30,6 @@ void FlareGun::playerInteraction(Room* playersRoom) {
 char FlareGun::debugIcon() {
     return '>';
 }
+
+DartGun::~DartGun() {}
+FlareGun::~FlareGun() {}
