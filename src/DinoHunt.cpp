@@ -206,13 +206,15 @@ void DinoHunt::processTurn() {
 }
 
 void DinoHunt::debugScreen() {
-    std::string horizontalLine = "---------------";
+    std::string horizontalLine = "-------------";
     if (debugMode) {
         for (int row = 0; row < gridSize; row++) {
             std::cout << horizontalLine << std::endl;
             for (int col = 0; col < gridSize; col++) {
                 std::cout << "|";
-                if (rooms[row][col]->getObjects().size() > 0) {
+                if (player->getCurrentRoom() == rooms[row][col]) {
+                    std::cout << "+"; //prioritize the player
+                } else if (rooms[row][col]->getObjects().size() > 0) {
                     std::cout << rooms[row][col]->getObjects().at(0)->debugIcon();
                 } else {
                     std::cout << ".";
