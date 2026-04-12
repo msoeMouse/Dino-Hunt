@@ -78,16 +78,21 @@ void DinoHunt::setAdjacentRooms() {
     for (int row = 0; row < gridSize; row++) {
         for (int col = 0; col < gridSize; col++) {
             rooms[row][col] = new Room;
-            if (row > 0) { //check if upwards room can exist
+        }
+    }
+
+    for (int row = 0; row < gridSize; row++) {
+        for (int col = 0; col < gridSize; col++) {
+            if (row > 0) {
                 rooms[row][col]->setNorthRoom(rooms[row-1][col]);
             }
-            if (row < gridSize-1) { //check if downwards room exists
+            if (row < gridSize - 1) {
                 rooms[row][col]->setSouthRoom(rooms[row+1][col]);
             }
-            if (col < gridSize-1) { //east room
+            if (col < gridSize - 1) {
                 rooms[row][col]->setEastRoom(rooms[row][col+1]);
             }
-            if (col > 0) { // west/left room
+            if (col > 0) {
                 rooms[row][col]->setWestRoom(rooms[row][col-1]);
             }
         }

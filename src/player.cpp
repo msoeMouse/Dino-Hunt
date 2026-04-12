@@ -54,13 +54,13 @@ void Player::shootDart(std::string direction) {
                 hit = true;
                 std::cout << "The dart hit something in the distance!" << std::endl;
             } else {
-                if (direction == "North") {
+                if (direction == "n") {
                     checkRoom = checkRoom->getNorth();
-                } else if (direction == "South") {
+                } else if (direction == "s") {
                     checkRoom = checkRoom->getSouth();
-                } else if (direction == "East") {
+                } else if (direction == "e") {
                     checkRoom = checkRoom->getEast();
-                } else if (direction == "West") {
+                } else if (direction == "w") {
                     checkRoom = checkRoom->getWest();
                 }
             }
