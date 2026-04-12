@@ -30,6 +30,8 @@ FlareGun::FlareGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(c
 
 void FlareGun::playerInteraction(Room* playersRoom) {
     player->giveFlareAmmo(1);
+    std::cout << "You found a flare!" << std::endl;
+    remove();
 }
 
 char FlareGun::debugIcon() {
