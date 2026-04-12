@@ -27,6 +27,12 @@ public:
     virtual void playerInteraction(Room* playersRoom);
 
     /**
+     * @brief sets the current room of the object
+     * @param currentRoom room to set it to
+     */
+    void setCurrentRoom(Room* currentRoom);
+
+    /**
      * @brief in debug mode, display an object's icon in its room
      * If roomReference is the room this object is pointing to, return an icon appropriate for the object.
      * @param roomReference am I pointing to roomReference?
