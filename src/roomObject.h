@@ -44,6 +44,8 @@ public:
      * @brief remove myself from the game
      */
     virtual void remove();
+
+    virtual void moveRandom() {}
 };
 
 #endif //DINO_HUNT_ROOM_OBJECT_H

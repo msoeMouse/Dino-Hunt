@@ -4,9 +4,9 @@
 
 #ifndef DINO_HUNT_ROOM_H
 #define DINO_HUNT_ROOM_H
-
-#include "roomObject.h"
 #include <vector>
+
+class RoomObject;
 class Room {
 private:
     Room* northRoom;
