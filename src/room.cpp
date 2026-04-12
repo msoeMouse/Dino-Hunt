@@ -5,6 +5,7 @@
 #include "room.h"
 #include "roomObject.h"
 #include <algorithm>
+#include <iostream>
 
 Room::Room() : northRoom(nullptr), southRoom(nullptr),
                eastRoom(nullptr), westRoom(nullptr), hasForest(false) {}
@@ -38,7 +39,26 @@ void Room::setWestRoom(Room* westRoom) {
 }
 
 void Room::hintText() {
-    for (RoomObject* obj : objects) {
-        obj->giveHint(this);
+    const std::vector<Room*> neighbors = {northRoom, southRoom, eastRoom, westRoom};
+
+    for (const Room* neighbor : neighbors) {
+        if (neighbor != nullptr) {
+            bool forestPresent = false;
+
+            for (RoomObject* obj : neighbor->getObjects()) {
+                if (obj->debugIcon() == '@') {
+                    forestPresent = true;
+                    break;
+                }
+            }
+
+            if (forestPresent) {
+                std::cout << "A nearby forest blocks your view." << std::endl;
+            } else {
+                for (RoomObject* obj : neighbor->getObjects()) {
+                    obj->giveHint(this);
+                }
+            }
+        }
     }
 }
