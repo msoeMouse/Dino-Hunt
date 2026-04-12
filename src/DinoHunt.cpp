@@ -81,7 +81,15 @@ void DinoHunt::handleInput(std::string input) {
 }
 
 void DinoHunt::debugScreen() {
+    std::string horizontalLine = "---------------";
     if (debugMode) {
-
+        for (int row = 0; row < gridSize; row++) {
+            std::cout << horizontalLine << std::endl;
+            for (int col = 0; col < gridSize; col++) {
+                std::cout << "|" << "A";
+            }
+            std::cout << "|" << std::endl;
+        }
+        std::cout << horizontalLine << std::endl;
     }
 }
