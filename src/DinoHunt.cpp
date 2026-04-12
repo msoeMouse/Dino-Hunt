@@ -188,20 +188,10 @@ void DinoHunt::handleInput(std::string input) {
 }
 
 void DinoHunt::processTurn() {
-    for (int r = 0; r < gridSize; r++) {
-        for (int c = 0; c < gridSize; c++) {
-            std::vector<RoomObject*> occupants = rooms[r][c]->getObjects();
-            for (RoomObject* obj : occupants) {
-                obj->moveRandom();
-            }
-        }
-    }
-
     Room* pRoom = player->getCurrentRoom();
-    const std::vector<RoomObject*>& finalOccupants = pRoom->getObjects();
-
-    for (size_t i = 0; i < finalOccupants.size(); i++) {
-        finalOccupants[i]->playerInteraction(pRoom);
+    std::vector<RoomObject*> currentOccupants = pRoom->getObjects();
+    for (RoomObject* obj : currentOccupants) {
+        obj->playerInteraction(pRoom);
     }
 }
 

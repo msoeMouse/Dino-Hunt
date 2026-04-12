@@ -4,6 +4,9 @@
 
 #include "weapons.h"
 
+#include <iostream>
+#include <ostream>
+
 Weapon::Weapon(Room* currentRoom, DinoHunt* game, Player *player) : RoomObject(currentRoom, game), player(player) {}
 
 Weapon::~Weapon() {
@@ -15,6 +18,8 @@ DartGun::DartGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(cur
 
 void DartGun::playerInteraction(Room* playersRoom) {
     player->giveDartAmmo(1);
+    std::cout << "You found a dart!" << std::endl;
+    remove();
 }
 
 char DartGun::debugIcon() {
