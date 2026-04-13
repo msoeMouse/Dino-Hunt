@@ -215,6 +215,7 @@ void DinoHunt::handleInput(std::string input) {
 
     if (next != nullptr) {
         player->moveToRoom(next);
+        std::cout << "You move cautiously into the next area..." << std::endl;
         processTurn();
     } else if (input == "n" || input == "s" || input == "e" || input == "w") {
         std::cout << "The jungle is too thick to pass that way!" << std::endl;
