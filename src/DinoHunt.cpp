@@ -125,18 +125,17 @@ void DinoHunt::initializeObjects() {
     createObject("raptor");
     createObject("raptor");
     //Hazards
-    createObject("pit");
-    createObject("pit");
     createObject("pterodactyl");
     createObject("pterodactyl");
 
     createObject("denseforest");
     createObject("denseforest");
-    createObject("weapon");
-    createObject("weapon");
-    createObject("weapon");
+    createObject("pit");
+    createObject("pit");
 
-
+    createObject("weapon");
+    createObject("weapon");
+    createObject("weapon");
 }
 
 void DinoHunt::createObject(std::string type) {
@@ -150,6 +149,7 @@ void DinoHunt::createObject(std::string type) {
     } else if (type == "pit") {
         randomRoom->addObject(new Pit(randomRoom, this));
     } else if (type == "denseforest") {
+        randomRoom = rooms[rand() % gridSize][rand() % gridSize]; //override rule
         randomRoom->addObject(new DenseForest(randomRoom, this));
         randomRoom->setDenseForest(true);
     } else if (type == "weapon") {
