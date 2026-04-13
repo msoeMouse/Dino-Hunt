@@ -10,11 +10,21 @@
 
 class Enemy : public RoomObject {
 public:
+    /**
+     * @brief An enemy that the player can kill.
+     * @param startRoom room this enemy starts in
+     * @param game game this belongs to
+     */
     Enemy(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
 };
 
 class Rex : public Enemy {
 public:
+    /**
+     * @brief The rex is the pivotal enemy. Kill it and win the game.
+     * @param startRoom room this enemy starts in
+     * @param game game this belongs to
+     */
     Rex(Room* startRoom, DinoHunt* game);
 
     /**
@@ -25,12 +35,28 @@ public:
      * @brief give a hint to my location
      */
     void giveHint() override;
+    /**
+     * @brief kill the player if I share this room
+     * @param playersRoom check if this is the same room I occupy
+     */
     void playerInteraction(Room* playersRoom) override;
+
+    /**
+     * @brief return a debug icon
+     * @return $
+     */
     char debugIcon() override;
 };
 
 class Raptor : public Enemy {
 public:
+    /**
+     * @brief Enemy that can kill the player and be killed
+     * The raptor can be killed but won't end the game.
+     * Occupying the same tile as the raptor will kill the player.
+     * @param startRoom room this enemy starts in
+     * @param game game this belongs to
+     */
     Raptor(Room* startRoom, DinoHunt* game);
 
     /**
@@ -42,7 +68,17 @@ public:
      * @brief give a hint to my location
      */
     void giveHint() override;
+
+    /**
+     * @brief kill the player if I share this room
+     * @param playersRoom check if this is the same room I occupy
+     */
     void playerInteraction(Room* playersRoom) override;
+
+    /**
+     * @brief return a debug icon
+     * @return r
+     */
     char debugIcon() override;
 
 };
