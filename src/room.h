@@ -37,12 +37,24 @@ public:
         return westRoom;
     }
 
+    /**
+     * @brief Add an object to this room's memory of objects
+     * @param obj RoomObject to add
+     */
     void addObject(RoomObject* obj) {
         objects.push_back(obj);
     }
 
+    /**
+     * @brief Remove an object to this room's memory of objects
+     * @param obj RoomObject to remove
+     */
     void removeObject(RoomObject* obj);
 
+    /**
+     * @brief get the objects in this room
+     * @return list of RoomObjects
+     */
     const std::vector<RoomObject*>& getObjects() const {
         return objects;
     }
@@ -58,9 +70,26 @@ public:
     bool getHasForest() const {
         return hasForest;
     }
+
+    /**
+     * @brief reference the room above this one
+     * @param northRoom room above this one
+     */
     void setNorthRoom(Room* northRoom);
+    /**
+     * @brief reference the room below this one
+     * @param southRoom room below this one
+     */
     void setSouthRoom(Room* southRoom);
+    /**
+     * @brief reference the room east of this one
+     * @param eastRoom room right of this one
+     */
     void setEastRoom(Room* eastRoom);
+    /**
+     * @brief reference the room west of this one
+     * @param westRoom room left of this one
+     */
     void setWestRoom(Room* westRoom);
 };
 

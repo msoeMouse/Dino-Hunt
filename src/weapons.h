@@ -22,6 +22,10 @@ public:
      * @brief creates a weapon with a player to give ammo to
      */
     Weapon(Room* currentRoom, DinoHunt* game, Player *player);
+
+    /**
+     * @brief removes references to the room and player
+     */
     ~Weapon() override;
 };
 
@@ -37,7 +41,16 @@ public:
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom);
+
+    /**
+     * @brief removes references to the room and player
+     */
     ~DartGun() override;
+
+    /**
+     * @brief returns the DartGun icon
+     * @return d
+     */
     char debugIcon() override;
 };
 
@@ -53,7 +66,16 @@ public:
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom);
+
+    /**
+     * @brief removes references to the room and player
+     */
     ~FlareGun() override;
+
+    /**
+     * @brief returns the Flare Gun icon
+     * @return <
+     */
     char debugIcon() override;
 };
 

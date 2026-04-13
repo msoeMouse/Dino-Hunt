@@ -49,6 +49,11 @@ public:
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom) override;
+
+    /**
+     * @brief Hitns
+     * @param roomReference
+     */
     void giveHint(Room* roomReference) override;
     char debugIcon() override;
 };

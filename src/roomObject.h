@@ -47,6 +47,9 @@ public:
      */
     virtual void remove();
 
+    /**
+     * @brief moves the room object randomly
+     */
     virtual void moveRandom() {}
 };
 

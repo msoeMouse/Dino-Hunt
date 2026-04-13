@@ -17,6 +17,9 @@ class Rex : public Enemy {
 public:
     Rex(Room* startRoom, DinoHunt* game);
 
+    /**
+     * @brief when hit by a dart, end the game
+     */
     void remove() override;
     void giveHint(Room* roomReference) override;
     void playerInteraction(Room* playersRoom) override;
@@ -27,7 +30,14 @@ class Raptor : public Enemy {
 public:
     Raptor(Room* startRoom, DinoHunt* game);
 
+    /**
+     * @brief when hit by a dart, remove myself
+     */
     void remove() override;
+
+    /**
+     * @brief give a hint to my location
+     */
     void giveHint(Room* roomReference) override;
     void playerInteraction(Room* playersRoom) override;
     char debugIcon() override;
