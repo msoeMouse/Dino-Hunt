@@ -173,7 +173,7 @@ Room* DinoHunt::findEmptySpace() {
 }
 
 void DinoHunt::controlPrompt() {
-    std::cout << "Action: N)orth, S)outh, E)ast, W)est, D)art Gun, H)elp, Q)uit" << std::endl;
+    std::cout << "Action: N)orth, S)outh, E)ast, W)est, D)art Gun, F)lare gun, H)elp, Q)uit" << std::endl;
     std::string input;
     std::cin >> input;
     handleInput(input);
@@ -205,6 +205,8 @@ void DinoHunt::handleInput(std::string input) {
         std::string shootDir;
         std::cin >> shootDir;
         player->shootDart(shootDir);
+    } else if (input == "f" || input == "F") {
+        player->shootFlare();
     }
 
     if (next != nullptr) {
