@@ -7,6 +7,10 @@
 #include <iostream>
 #include <vector>
 
+Rex::Rex(Room* startRoom, DinoHunt* game) : Enemy(startRoom, game) {}
+
+Raptor::Raptor(Room* startRoom, DinoHunt* game) : Enemy(startRoom, game) {}
+
 void Rex::giveHint(Room* roomReference) {
     std::cout << "The ground trembles nearby and you hear an incredible roar" << std::endl;
 }
@@ -41,6 +45,7 @@ void Raptor::playerInteraction(Room* playersRoom) {
 
 void Raptor::remove() {
     std::cout << "You defeated a Raptor!" << std::endl;
+    currentRoom->removeObject(this);
 }
 
 char Raptor::debugIcon() {
