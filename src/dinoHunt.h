@@ -121,6 +121,11 @@ private:
      */
     void debugScreen();
 
+    /**
+     * @brief Displays a legend for the icons used in debug mode
+     */
+    void debugLegend();
+
 };
 
 #endif

@@ -248,5 +248,20 @@ void DinoHunt::debugScreen() {
             std::cout << "|" << std::endl;
         }
         std::cout << horizontalLine << std::endl;
+        debugLegend();
     }
+}
+
+void DinoHunt::debugLegend() {
+    std::cout << "--- DEBUG ICON LEGEND ---" << std::endl;
+    std::cout << "+ : Player" << std::endl;
+    std::cout << "$ : T-Rex" << std::endl;
+    std::cout << "r : Raptor" << std::endl;
+    std::cout << "% : Bottomless Pit" << std::endl;
+    std::cout << "@ : Dense Forest" << std::endl;
+    std::cout << "& : Pterodactyl" << std::endl;
+    std::cout << "d : Dart Gun Ammo" << std::endl;
+    std::cout << "> : Flare Gun Ammo" << std::endl;
+    std::cout << ". : Empty Room" << std::endl;
+    std::cout << "--------------------------" << std::endl;
 }
