@@ -4,8 +4,11 @@
 //
 
 #include "dinoHunt.h"
+#include <ctime>
+#include <cstdlib>
 
 int main() {
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
     DinoHunt game;
     game.start();
     return 0;
