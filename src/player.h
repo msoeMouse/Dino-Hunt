@@ -17,6 +17,8 @@ private:
 public:
     Player(Room* startRoom);
 
+    ~Player();
+
     /**
      * @brief gets current room of the player
      * @return pointer to the room the player is in

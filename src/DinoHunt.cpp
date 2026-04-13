@@ -116,30 +116,22 @@ void DinoHunt::setAdjacentRooms() {
 }
 
 void DinoHunt::initializeObjects() {
-    Room* startRoom = findEmptySpace();
-    player = new Player(startRoom);
-
-    //Rex
-    createObject("rex");
-    //Raptors
+    player = new Player(findEmptySpace());
+    createObject("rex"); //Enemies
     createObject("raptor");
     createObject("raptor");
-    //Hazards
-    createObject("pit");
+    createObject("pit"); //Hazards
     createObject("pit");
     createObject("pterodactyl");
     createObject("pterodactyl");
-
     for(int i = 0; i < 3; i++) {
         Room* forestRoom = rooms[rand() % gridSize][rand() % gridSize];
         forestRoom->addObject(new DenseForest(forestRoom, this));
+        delete forestRoom;
     }
-
     createObject("weapon");
     createObject("weapon");
     createObject("weapon");
-
-
 }
 
 void DinoHunt::createObject(std::string type) {

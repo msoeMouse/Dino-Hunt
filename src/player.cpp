@@ -9,6 +9,10 @@
 
 Player::Player(Room* startRoom) : currentRoom(startRoom), dartAmmo(5), flareAmmo(0) {}
 
+Player::~Player() {
+    delete currentRoom;
+}
+
 int Player::getDartAmmo() const {
     return dartAmmo;
 }
