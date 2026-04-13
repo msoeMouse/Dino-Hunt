@@ -30,6 +30,11 @@ void Player::moveToRoom(Room* destination) {
 }
 
 void Player::shootDart(std::string direction) {
+    if (direction != "n" && direction != "N" && direction != "s" && direction != "S" &&
+            direction != "e" && direction != "E" && direction != "w" && direction != "W") {
+        std::cout << "Invalid direction!" << std::endl;
+        return;
+    }
     if (dartAmmo > 0) {
         dartAmmo--;
         std::cout << "You fire a dart " << direction << "!" << std::endl;
