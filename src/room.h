@@ -18,21 +18,44 @@ private:
     std::vector<RoomObject*> objects;
 
 public:
+    /**
+     * @brief creates a Room in the maze within the game
+     */
     Room();
+
+    /**
+     * @brief clears the objects vector
+     */
     ~Room();
 
+    /**
+     * @brief get the room above this one
+     * @return the room north or null
+     */
     Room* getNorth() const {
         return northRoom;
     }
 
+    /**
+     * @brief get the room below this one
+     * @return the room south or null
+     */
     Room* getSouth() const {
         return southRoom;
     }
 
+    /**
+     * @brief get the room right of this one
+     * @return the room east or null
+     */
     Room* getEast() const {
         return eastRoom;
     }
 
+    /**
+     * @brief get the room left of this one
+     * @return the room west or null
+     */
     Room* getWest() const {
         return westRoom;
     }
@@ -67,6 +90,11 @@ public:
      * @brief When a dense forest is created, call this method so the tile can override hint text
      */
     void setDenseForest(bool hasForest);
+
+    /**
+     * @brief return if the tile is flagged as a denseForest
+     * @return true if the tile has a denseForest
+     */
     bool getHasForest() const {
         return hasForest;
     }
