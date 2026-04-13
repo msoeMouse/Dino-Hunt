@@ -15,8 +15,15 @@ private:
     Room* currentRoom;
 
 public:
+    /**
+     * Creates the player objects in a given room
+     * @param startRoom Room to point to as starting room
+     */
     Player(Room* startRoom);
 
+    /**
+     * @brief deletes the currentRoom
+     */
     ~Player();
 
     /**
@@ -49,6 +56,12 @@ public:
      */
     void shootDart(std::string direction);
 
+    /**
+     * @brief helper method for flare that determines what targets it looks at
+     * Based on the icon of a room's contents, returns information about a room
+     * @param dir direction of the flare's shot
+     * @param objects objects in the room
+     */
     void determineHazard(std::string dir, const std::vector<RoomObject *> &objects);
 
     /**
