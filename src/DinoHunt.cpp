@@ -109,12 +109,21 @@ void DinoHunt::initializeObjects() {
     createObject("raptor");
     createObject("raptor");
     //Hazards
-    new DenseForest(rooms[rand()%gridSize][rand()%gridSize], this);
-    new DenseForest(rooms[rand()%gridSize][rand()%gridSize], this);
     createObject("pit");
     createObject("pit");
-    //Ammo - add player as second parameter
-    //objects.push_back(new DartGun(rooms[rand()%gridSize][rand()%gridSize], player));
+    createObject("pterodactyl");
+    createObject("pterodactyl");
+
+    for(int i = 0; i < 3; i++) {
+        Room* forestRoom = rooms[rand() % gridSize][rand() % gridSize];
+        new DenseForest(forestRoom, this);
+    }
+
+    createObject("weapon");
+    createObject("weapon");
+    createObject("weapon");
+
+
 }
 
 void DinoHunt::createObject(std::string type) {
@@ -124,16 +133,14 @@ void DinoHunt::createObject(std::string type) {
     } else if (type == "raptor") {
         randomRoom->addObject(new Raptor(randomRoom, this));
     } else if (type == "pterodactyl") {
-
-    } else if (type == "denseforest") {
-        randomRoom->addObject(new DenseForest(randomRoom, this));
+        randomRoom->addObject(new Pterodactyl(randomRoom, this)); // Implemented
     } else if (type == "pit") {
         randomRoom->addObject(new Pit(randomRoom, this));
     } else if (type == "weapon") {
-        if (rand() % 2 > 1) {
-            //randomRoom->addObject(new DartGun(randomRoom));
+        if (rand() % 2 == 0) {
+            randomRoom->addObject(new FlareGun(randomRoom, this, player));
         } else {
-            //randomRoom->addObject(new DartGun(randomRoom));
+            randomRoom->addObject(new DartGun(randomRoom, this, player));
         }
     }
 }
