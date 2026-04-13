@@ -130,10 +130,6 @@ void DinoHunt::initializeObjects() {
     createObject("pterodactyl");
     createObject("pterodactyl");
 
-    for(int i = 0; i < 3; i++) {
-        Room* forestRoom = rooms[rand() % gridSize][rand() % gridSize];
-        forestRoom->addObject(new DenseForest(forestRoom, this));
-    }
 
     createObject("weapon");
     createObject("weapon");
@@ -149,11 +145,9 @@ void DinoHunt::createObject(std::string type) {
     } else if (type == "raptor") {
         randomRoom->addObject(new Raptor(randomRoom, this));
     } else if (type == "pterodactyl") {
-        randomRoom->addObject(new Pterodactyl(randomRoom, this)); // Implemented
+        randomRoom->addObject(new Pterodactyl(randomRoom, this));
     } else if (type == "pit") {
         randomRoom->addObject(new Pit(randomRoom, this));
-    } else if (type == "denseforest") {
-        randomRoom->addObject(new DenseForest(randomRoom, this));
     } else if (type == "weapon") {
         if (rand() % 2 == 0) {
             randomRoom->addObject(new FlareGun(randomRoom, this, player));
@@ -167,10 +161,12 @@ Room* DinoHunt::findEmptySpace() {
     Room* roomToCheck;
     bool found = false;
     do {
-        roomToCheck = rooms[rand()%gridSize][rand()%gridSize];
-        if (roomToCheck != player->getCurrentRoom()
-            || roomToCheck->getObjects().size() == 0) {
-            found = true;
+        roomToCheck = rooms[rand() % gridSize][rand() % gridSize];
+        if (roomToCheck->getObjects().size() == 0) {
+
+            if (player == nullptr || roomToCheck != player->getCurrentRoom()) {
+                found = true;
+            }
         }
     } while (!found);
     return roomToCheck;
