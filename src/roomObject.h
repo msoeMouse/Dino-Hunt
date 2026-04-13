@@ -8,6 +8,8 @@
 class DinoHunt;
 
 /**
+ * @class RoomObject
+ * @brief an object, enemy, weapon, or hazard in a room
  * Base class for all entities that can occupy a Room
  * Provides interface for player interactions, hints, and debugging
  */

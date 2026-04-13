@@ -10,6 +10,7 @@
 #include "player.h"
 
 /**
+ * @class Weapon
  * @brief items the player can pickup
  * Weapons modify the ammo count of the player, allowing them to shoot
  * weapons more often
@@ -30,6 +31,7 @@ public:
 };
 
 /**
+ * @class DartGun
  * @brief Gives more ammo to the default weapon
  */
 class DartGun : public Weapon {
@@ -55,6 +57,7 @@ public:
 };
 
 /**
+ * @class FlareGun
  * @brief Gives more ammo to the Flare Gun weapon
  */
 class FlareGun : public Weapon {

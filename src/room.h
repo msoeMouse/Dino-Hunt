@@ -6,6 +6,11 @@
 #define DINO_HUNT_ROOM_H
 #include <vector>
 
+/**
+ * @class Room
+ * @brief represents a room in the Dino Hunt game
+ * Can contain objects or players
+ */
 class RoomObject;
 class Room {
 private:

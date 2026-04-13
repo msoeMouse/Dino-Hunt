@@ -12,6 +12,7 @@
 #include "player.h"
 
 /**
+ * @class DinoHunt
  * @brief Main controller class for Dino Hunt game
  * Manages the 6x6 grid of rooms, coordinates game initialization,
  * handles game loop, and processes user input

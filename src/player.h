@@ -9,7 +9,8 @@
 #include <string>
 
 /**
- * Represents the human controlled player
+ * @class Player
+ * @brief Represents the human controlled player
  * Tracks current location, ammo levels, and handles combat actions
  */
 class Player {

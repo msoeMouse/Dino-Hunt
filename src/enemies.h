@@ -8,6 +8,10 @@
 #include "room.h"
 #include "roomObject.h"
 
+/**
+ * @class Enemy
+ * @brief object that can kill or be killed by the player
+ */
 class Enemy : public RoomObject {
 public:
     /**
@@ -18,6 +22,10 @@ public:
     Enemy(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
 };
 
+/**
+ * @class Rex
+ * @brief Main hazard of the game
+ */
 class Rex : public Enemy {
 public:
     /**
@@ -48,6 +56,10 @@ public:
     char debugIcon() override;
 };
 
+/**
+ * @class Raptor
+ * @brief minor enemy that can be slain, but won't win the game
+ */
 class Raptor : public Enemy {
 public:
     /**

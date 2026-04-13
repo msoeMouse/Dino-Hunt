@@ -8,6 +8,7 @@
 #include "roomObject.h"
 
 /**
+ * @class Hazard
  * @brief A static hazard that can be in a room
  * The hazards are immovable objects that interact with the player or other
  * RoomObjects when they occupy the same space. The pit will harm the player
@@ -26,6 +27,7 @@ public:
 };
 
 /**
+ * @class Pit
  * @brief A pit that the player falls down
  * If the player is on the same tile as this, end the game
  */
@@ -57,6 +59,7 @@ public:
 };
 
 /**
+ * @class DenseForest
  * @brief Obscures information
  * Will not kill anyone, but notifies the current room to obscure information
  */
@@ -88,6 +91,7 @@ public:
 };
 
 /**
+ * @class Pterodactyl
  * @brief teleports the player when walked on, can be defeated
  */
 class Pterodactyl: public Hazard {
