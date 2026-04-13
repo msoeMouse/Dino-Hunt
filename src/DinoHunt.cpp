@@ -132,7 +132,7 @@ void DinoHunt::initializeObjects() {
 
     for(int i = 0; i < 3; i++) {
         Room* forestRoom = rooms[rand() % gridSize][rand() % gridSize];
-        new DenseForest(forestRoom, this);
+        forestRoom->addObject(new DenseForest(forestRoom, this));
     }
 
     createObject("weapon");
@@ -152,6 +152,8 @@ void DinoHunt::createObject(std::string type) {
         randomRoom->addObject(new Pterodactyl(randomRoom, this)); // Implemented
     } else if (type == "pit") {
         randomRoom->addObject(new Pit(randomRoom, this));
+    } else if (type == "denseforest") {
+        randomRoom->addObject(new DenseForest(randomRoom, this));
     } else if (type == "weapon") {
         if (rand() % 2 == 0) {
             randomRoom->addObject(new FlareGun(randomRoom, this, player));
