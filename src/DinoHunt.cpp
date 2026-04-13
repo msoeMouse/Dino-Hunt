@@ -31,7 +31,23 @@ void DinoHunt::start() {
         player->getCurrentRoom()->hintText();
         controlPrompt();
     }
+    end();
+}
+
+void DinoHunt::end() {
     std::cout << "Game Over. Thanks for playing!" << std::endl;
+    delete player;
+    for (int row = 0; row < gridSize; row++) {
+        for (int col = 0; col < gridSize; col++) {
+            if (rooms[row][col]) {
+                int roomObjectCount = rooms[row][col]->getObjects().size();
+                for (int i = 0; i < roomObjectCount; i++) {
+                    delete rooms[row][col]->getObjects().at(i);
+                }
+                delete rooms[row][col];
+            }
+        }
+    }
 }
 
 Player* DinoHunt::getPlayer() {

@@ -54,6 +54,11 @@ public:
     Room* getRoom(int row, int col);
 private:
     /**
+     * @brief ends the game and deletes every gameObject, room, and player
+     */
+    void end();
+
+    /**
      * @brief display the rules of the game
      */
     void displayRules();
