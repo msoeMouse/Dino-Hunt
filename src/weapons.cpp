@@ -17,6 +17,7 @@ Weapon::~Weapon() {
 DartGun::DartGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(currentRoom, game, player) {}
 
 void DartGun::playerInteraction(Room* playersRoom) {
+    // Provides dart ammo on pickup
     player->giveDartAmmo(1);
     std::cout << "You found a dart!" << std::endl;
     remove();
@@ -29,6 +30,7 @@ char DartGun::debugIcon() {
 FlareGun::FlareGun(Room* currentRoom, DinoHunt* game, Player *player) : Weapon(currentRoom, game, player) {}
 
 void FlareGun::playerInteraction(Room* playersRoom) {
+    // Provides flare ammo on pickup
     player->giveFlareAmmo(1);
     std::cout << "You found a flare!" << std::endl;
     remove();
