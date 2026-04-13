@@ -13,7 +13,3 @@ How to Run:
 
 To enter debug mode, type "m" when prompted for a command, which toggles a map and icons for debug mode.
 To exit debug mode, type "m" to toggle the mode, disabling it.
-
-
-For returning players of "Hunt the Wumpus," you will only get room hints in rooms next to your current one,
-and cannot kill pterodactyls (bat equivalent)
