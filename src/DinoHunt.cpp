@@ -35,7 +35,7 @@ void DinoHunt::start() {
 }
 
 void DinoHunt::end() {
-    std::cout << "Game Over. Thanks for playing!" << std::endl;
+    std::cout << "Thanks for playing!" << std::endl;
     delete player;
     for (int row = 0; row < gridSize; row++) {
         for (int col = 0; col < gridSize; col++) {
@@ -130,7 +130,8 @@ void DinoHunt::initializeObjects() {
     createObject("pterodactyl");
     createObject("pterodactyl");
 
-
+    createObject("denseforest");
+    createObject("denseforest");
     createObject("weapon");
     createObject("weapon");
     createObject("weapon");
@@ -148,6 +149,9 @@ void DinoHunt::createObject(std::string type) {
         randomRoom->addObject(new Pterodactyl(randomRoom, this));
     } else if (type == "pit") {
         randomRoom->addObject(new Pit(randomRoom, this));
+    } else if (type == "denseforest") {
+        randomRoom->addObject(new DenseForest(randomRoom, this));
+        randomRoom->setDenseForest(true);
     } else if (type == "weapon") {
         if (rand() % 2 == 0) {
             randomRoom->addObject(new FlareGun(randomRoom, this, player));
