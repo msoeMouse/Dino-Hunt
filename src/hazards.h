@@ -92,7 +92,8 @@ public:
 
 /**
  * @class Pterodactyl
- * @brief teleports the player when walked on, can be defeated
+ * @brief teleports the player when walked on
+ * Teleports the player when walked on, cannot be killed
  */
 class Pterodactyl: public Hazard {
 public:

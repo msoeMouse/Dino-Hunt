@@ -87,7 +87,9 @@ public:
         return objects;
     }
     /**
-     * @brief calls a static method to give hint text for everything on this tile
+     * @brief gives hints for objects on adjacent tiles
+     * Gives hints for the neighboring rooms (north, south, east, and west) of this
+     * room so the player can make their next move.
      */
     void hintText();
 
