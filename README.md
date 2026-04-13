@@ -13,3 +13,9 @@ How to Run:
 
 To enter debug mode, type "m" when prompted for a command, which toggles a map and icons for debug mode.
 To exit debug mode, type "m" to toggle the mode, disabling it.
+
+Changes from stated design:
+- Pits and Dense Forests now have a base class of "hazard"
+- RoamingEnemy class renamed to Enemy
+- Dart Guns only attack the tile next to the player, not fired in a straight line
+- Pterodactyls cannot be killed by darts due to being a "hazard"
