@@ -12,18 +12,6 @@ Room::Room() : northRoom(nullptr), southRoom(nullptr),
 
 Room::~Room() {
     objects.clear();
-    if (northRoom != nullptr) {
-        delete northRoom;
-    }
-    if (southRoom != nullptr) {
-        delete southRoom;
-    }
-    if (eastRoom != nullptr) {
-        delete eastRoom;
-    }
-    if (westRoom != nullptr) {
-        delete westRoom;
-    }
 }
 
 void Room::removeObject(RoomObject* obj) {
