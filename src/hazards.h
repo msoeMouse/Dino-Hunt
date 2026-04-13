@@ -32,7 +32,7 @@ public:
      * as the room the player is currently in
      */
     void playerInteraction(Room* playersRoom) override;
-    void giveHint(Room* roomReference) override;
+    void giveHint() override;
     char debugIcon() override;
 };
 
@@ -51,10 +51,9 @@ public:
     void playerInteraction(Room* playersRoom) override;
 
     /**
-     * @brief Hitns
-     * @param roomReference
+     * @brief Gives hint text for this object
      */
-    void giveHint(Room* roomReference) override;
+    void giveHint() override;
     char debugIcon() override;
 };
 
@@ -65,7 +64,7 @@ class Pterodactyl: public Hazard {
 public:
     Pterodactyl(Room* startRoom, DinoHunt* game) : Hazard(startRoom, game) {}
     void playerInteraction(Room* playersRoom) override;
-    void giveHint(Room* roomReference) override;
+    void giveHint() override;
     char debugIcon() override;
 };
 

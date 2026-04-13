@@ -11,7 +11,7 @@ Rex::Rex(Room* startRoom, DinoHunt* game) : Enemy(startRoom, game) {}
 
 Raptor::Raptor(Room* startRoom, DinoHunt* game) : Enemy(startRoom, game) {}
 
-void Rex::giveHint(Room* roomReference) {
+void Rex::giveHint() {
     std::cout << "The ground trembles nearby and you hear an incredible roar" << std::endl;
 }
 
@@ -32,7 +32,7 @@ char Rex::debugIcon() {
     return '$';
 }
 
-void Raptor::giveHint(Room* roomReference) {
+void Raptor::giveHint() {
     std::cout << "You hear a sharp, predatory screech" << std::endl;
 }
 

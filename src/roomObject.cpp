@@ -13,7 +13,7 @@ RoomObject::~RoomObject() {
     currentRoom = nullptr;
 }
 
-void RoomObject::giveHint(Room* roomReference) {}
+void RoomObject::giveHint() {}
 
 void RoomObject::playerInteraction(Room* playersRoom) {}
 

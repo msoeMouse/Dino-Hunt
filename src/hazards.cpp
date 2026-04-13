@@ -14,7 +14,7 @@ void Pit::playerInteraction(Room* playersRoom) {
     }
 }
 
-void Pit::giveHint(Room* roomReference) {
+void Pit::giveHint() {
     std::cout << "You hear crumbling stones nearby..." << std::endl;
 }
 
@@ -24,7 +24,7 @@ void DenseForest::playerInteraction(Room* playersRoom) {
     }
 }
 
-void DenseForest::giveHint(Room* roomReference) {
+void DenseForest::giveHint() {
     std::cout << "A nearby forest conceals its contents" << std::endl;
 }
 
@@ -38,7 +38,7 @@ void Pterodactyl::playerInteraction(Room* playersRoom) {
     }
 }
 
-void Pterodactyl::giveHint(Room* roomReference) {
+void Pterodactyl::giveHint() {
     std::cout << "You hear leathery wings flap" << std::endl;
 }
 

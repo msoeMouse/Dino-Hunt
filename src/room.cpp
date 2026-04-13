@@ -12,6 +12,18 @@ Room::Room() : northRoom(nullptr), southRoom(nullptr),
 
 Room::~Room() {
     objects.clear();
+    if (northRoom != nullptr) {
+        delete northRoom;
+    }
+    if (southRoom != nullptr) {
+        delete southRoom;
+    }
+    if (eastRoom != nullptr) {
+        delete eastRoom;
+    }
+    if (westRoom != nullptr) {
+        delete westRoom;
+    }
 }
 
 void Room::removeObject(RoomObject* obj) {
@@ -53,7 +65,7 @@ void Room::hintText() {
                 std::cout << "A nearby forest blocks your view." << std::endl;
             } else {
                 for (RoomObject* obj : neighbor->getObjects()) {
-                    obj->giveHint(this);
+                    obj->giveHint();
                 }
             }
         }

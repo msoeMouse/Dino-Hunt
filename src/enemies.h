@@ -21,7 +21,10 @@ public:
      * @brief when hit by a dart, end the game
      */
     void remove() override;
-    void giveHint(Room* roomReference) override;
+    /**
+     * @brief give a hint to my location
+     */
+    void giveHint() override;
     void playerInteraction(Room* playersRoom) override;
     char debugIcon() override;
 };
@@ -38,7 +41,7 @@ public:
     /**
      * @brief give a hint to my location
      */
-    void giveHint(Room* roomReference) override;
+    void giveHint() override;
     void playerInteraction(Room* playersRoom) override;
     char debugIcon() override;
 
