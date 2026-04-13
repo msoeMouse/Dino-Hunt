@@ -20,7 +20,7 @@ void Pit::giveHint(Room* roomReference) {
 
 void DenseForest::playerInteraction(Room* playersRoom) {
     if (currentRoom == playersRoom) {
-        std::cout << "You walked into a dense forest";
+        std::cout << "You walked into a dense forest" << std::endl;
     }
 }
 

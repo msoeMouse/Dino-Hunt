@@ -35,7 +35,7 @@ void DinoHunt::start() {
 }
 
 void DinoHunt::end() {
-    std::cout << "Game Over. Thanks for playing!" << std::endl;
+    std::cout << "Thanks for playing!" << std::endl;
     delete player;
     for (int row = 0; row < gridSize; row++) {
         for (int col = 0; col < gridSize; col++) {
@@ -116,22 +116,27 @@ void DinoHunt::setAdjacentRooms() {
 }
 
 void DinoHunt::initializeObjects() {
-    player = new Player(findEmptySpace());
-    createObject("rex"); //Enemies
+    Room* startRoom = findEmptySpace();
+    player = new Player(startRoom);
+
+    //Rex
+    createObject("rex");
+    //Raptors
     createObject("raptor");
     createObject("raptor");
-    createObject("pit"); //Hazards
+    //Hazards
+    createObject("pit");
     createObject("pit");
     createObject("pterodactyl");
     createObject("pterodactyl");
-    for(int i = 0; i < 3; i++) {
-        Room* forestRoom = rooms[rand() % gridSize][rand() % gridSize];
-        forestRoom->addObject(new DenseForest(forestRoom, this));
-        delete forestRoom;
-    }
+
+    createObject("denseforest");
+    createObject("denseforest");
     createObject("weapon");
     createObject("weapon");
     createObject("weapon");
+
+
 }
 
 void DinoHunt::createObject(std::string type) {
@@ -141,11 +146,12 @@ void DinoHunt::createObject(std::string type) {
     } else if (type == "raptor") {
         randomRoom->addObject(new Raptor(randomRoom, this));
     } else if (type == "pterodactyl") {
-        randomRoom->addObject(new Pterodactyl(randomRoom, this)); // Implemented
+        randomRoom->addObject(new Pterodactyl(randomRoom, this));
     } else if (type == "pit") {
         randomRoom->addObject(new Pit(randomRoom, this));
     } else if (type == "denseforest") {
         randomRoom->addObject(new DenseForest(randomRoom, this));
+        randomRoom->setDenseForest(true);
     } else if (type == "weapon") {
         if (rand() % 2 == 0) {
             randomRoom->addObject(new FlareGun(randomRoom, this, player));
@@ -159,17 +165,19 @@ Room* DinoHunt::findEmptySpace() {
     Room* roomToCheck;
     bool found = false;
     do {
-        roomToCheck = rooms[rand()%gridSize][rand()%gridSize];
-        if (roomToCheck != player->getCurrentRoom()
-            || roomToCheck->getObjects().size() == 0) {
-            found = true;
+        roomToCheck = rooms[rand() % gridSize][rand() % gridSize];
+        if (roomToCheck->getObjects().size() == 0) {
+
+            if (player == nullptr || roomToCheck != player->getCurrentRoom()) {
+                found = true;
+            }
         }
     } while (!found);
     return roomToCheck;
 }
 
 void DinoHunt::controlPrompt() {
-    std::cout << "Action: N)orth, S)outh, E)ast, W)est, D)art Gun, H)elp, Q)uit" << std::endl;
+    std::cout << "Action: N)orth, S)outh, E)ast, W)est, D)art Gun, F)lare gun, H)elp, Q)uit" << std::endl;
     std::string input;
     std::cin >> input;
     handleInput(input);
@@ -201,10 +209,13 @@ void DinoHunt::handleInput(std::string input) {
         std::string shootDir;
         std::cin >> shootDir;
         player->shootDart(shootDir);
+    } else if (input == "f" || input == "F") {
+        player->shootFlare();
     }
 
     if (next != nullptr) {
         player->moveToRoom(next);
+        std::cout << "You move cautiously into the next area..." << std::endl;
         processTurn();
     } else if (input == "n" || input == "s" || input == "e" || input == "w") {
         std::cout << "The jungle is too thick to pass that way!" << std::endl;
