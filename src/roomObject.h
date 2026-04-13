@@ -7,14 +7,30 @@
 #include "room.h"
 class DinoHunt;
 
+/**
+ * Base class for all entities that can occupy a Room
+ * Provides interface for player interactions, hints, and debugging
+ */
 class RoomObject {
 protected:
     Room* currentRoom;
     DinoHunt* game;
 public:
+    /**
+     * @brief Default constructor
+     */
     RoomObject();
+
+    /**
+     * @brief Standard constructor for game objects
+     * @param currentRoom Starting location
+     * @param game Reference to the main game engine
+     */
     RoomObject(Room* currentRoom, DinoHunt* game);
 
+    /**
+     * @brief Virtual destructor
+     */
     virtual ~RoomObject();
 
     /**

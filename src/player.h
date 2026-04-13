@@ -8,6 +8,10 @@
 #include "room.h"
 #include <string>
 
+/**
+ * Represents the human controlled player
+ * Tracks current location, ammo levels, and handles combat actions
+ */
 class Player {
 private:
     int dartAmmo;

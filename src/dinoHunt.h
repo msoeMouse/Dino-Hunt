@@ -11,6 +11,11 @@
 #include "roomObject.h"
 #include "player.h"
 
+/**
+ * @brief Main controller class for Dino Hunt game
+ * Manages the 6x6 grid of rooms, coordinates game initialization,
+ * handles game loop, and processes user input
+ */
 class DinoHunt {
     int gridSize;
     Room* rooms[6][6];
