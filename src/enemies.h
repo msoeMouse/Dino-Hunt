@@ -8,9 +8,14 @@
 #include "room.h"
 #include "roomObject.h"
 
-class Rex : public RoomObject {
+class Enemy : public RoomObject {
 public:
-    Rex(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
+    Enemy(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
+};
+
+class Rex : public Enemy {
+public:
+    Rex(Room* startRoom, DinoHunt* game);
 
     void remove() override;
     void giveHint(Room* roomReference) override;
@@ -18,9 +23,9 @@ public:
     char debugIcon() override;
 };
 
-class Raptor : public RoomObject {
+class Raptor : public Enemy {
 public:
-    Raptor(Room* startRoom, DinoHunt* game) : RoomObject(startRoom, game) {}
+    Raptor(Room* startRoom, DinoHunt* game);
 
     void remove() override;
     void giveHint(Room* roomReference) override;

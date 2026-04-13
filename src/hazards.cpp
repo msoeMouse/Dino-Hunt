@@ -30,7 +30,7 @@ void DenseForest::giveHint(Room* roomReference) {
 
 void Pterodactyl::playerInteraction(Room* playersRoom) {
     if (currentRoom == playersRoom) {
-        std::cout << "A pterodactyl picked you up and dropped you somewhere else!";
+        std::cout << "A pterodactyl picked you up and dropped you somewhere else!" << std::endl;
         int randRow = std::rand() % 6;
         int randCol = std::rand() % 6;
 
