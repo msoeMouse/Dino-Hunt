@@ -150,7 +150,8 @@ Room* DinoHunt::findEmptySpace() {
     bool found = false;
     do {
         roomToCheck = rooms[rand()%gridSize][rand()%gridSize];
-        if (roomToCheck->getObjects().size() == 0) {
+        if (roomToCheck != player->getCurrentRoom()
+            || roomToCheck->getObjects().size() == 0) {
             found = true;
         }
     } while (!found);
