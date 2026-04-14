@@ -59,9 +59,9 @@ void Player::shootDart(std::string direction) {
             const std::vector<RoomObject*>& roomObjects = checkRoom->getObjects();
 
             if (!roomObjects.empty()) {
+                std::cout << "The dart hit something in the distance!" << std::endl;
                 roomObjects[0]->remove();
                 hit = true;
-                std::cout << "The dart hit something in the distance!" << std::endl;
             } else {
                 if (direction == "n" || direction == "N") {
                     checkRoom = checkRoom->getNorth();
